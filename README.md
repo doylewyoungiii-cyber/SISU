@@ -1,26 +1,22 @@
-# SISU — Finnish Intelligence Simulation
+# SISU Operations Build 0.2
 
-A responsive, static web dashboard for the SISU fictional intelligence simulation.
+A responsive static dashboard prototype for the fictional Finnish Intelligence campaign.
 
-## Version 0.1.0
-- Finland campaign / Joensuu Regional Intelligence Office
-- Overview dashboard
-- Investigation register (FI-001-C and FI-002)
-- Personnel directory
-- Human source register
-- Reporting inbox with locally saved review state
+## Upload to GitHub Pages
+1. Extract the ZIP.
+2. In the SISU GitHub repository, choose **Add file → Upload files**.
+3. Upload `index.html`, `styles.css`, `app.js`, and `README.md` to the repository root, replacing the existing files.
+4. Commit the changes. GitHub Pages should redeploy automatically.
 
-All case names, people, sources and reporting shown here are fictional. This is a simulation and not an operational intelligence system.
+## What's new
+- Finnish visual identity: Finnish flag, blue-and-white palette, lake/forest landscape, Finnish-language identity cues.
+- Corrected office roster to eight personnel.
+- Situation room with pending director attention, office activity, priorities and regional overview.
+- Reporting inbox with locally saved review state.
+- Case, personnel and source-register views.
+- Responsive layout for phone screens.
 
-## Publish with GitHub Pages
-1. Open the repository Settings.
-2. Select **Pages** in the left navigation.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch `main` and folder `/ (root)`, then Save.
-5. Wait for GitHub Pages to publish the site. The URL will appear in the Pages settings.
+## Important architecture note
+This is the **front-end operations interface**, not the autonomous simulation service. It does not yet advance the campaign while the browser is closed, generate new reports on a schedule, or send phone push notifications. Those require a backend (database + scheduled simulation worker + push notification service) and secure subscription handling. Current report review state is stored in the browser's local storage only and is not synchronized across devices.
 
-## Local preview
-Open `index.html` in a modern browser. No build tools or dependencies are required.
-
-## Important limitations
-This is a static front-end prototype. Review status is stored in the browser's local storage and does not synchronize across devices or users. Do not enter real sensitive or personal information. A later version can add an authenticated backend and persistent campaign database.
+All personnel, source designations, cases and reports are fictional. Real-world country and geographic references are used as setting context only.

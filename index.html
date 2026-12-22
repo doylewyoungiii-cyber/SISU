@@ -1,100 +1,38 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#091522">
-  <title>SISU | Finnish Intelligence Simulation</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b2b"><title>SISU | Finnish Intelligence Simulation</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" aria-label="SISU home">
-        <div class="brand-mark">S</div>
-        <div><strong>SISU</strong><small>INTELLIGENCE SIMULATION</small></div>
-      </a>
-      <div class="side-label">CAMPAIGN</div>
-      <div class="campaign"><span class="flag">🇫🇮</span><div><b>FINLAND</b><small>National campaign</small></div><span class="live-dot"></span></div>
-      <div class="side-label">JOENSUU REGIONAL OFFICE</div>
-      <nav id="nav">
-        <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
-        <button class="nav-item" data-view="cases"><span>▤</span> Investigations <i>02</i></button>
-        <button class="nav-item" data-view="personnel"><span>♙</span> Personnel</button>
-        <button class="nav-item" data-view="sources"><span>◎</span> Source register <i>04</i></button>
-        <button class="nav-item" data-view="reports"><span>▧</span> Reporting inbox</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="security-label"><span class="shield">◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional case data only</small></div></div>
-        <small class="muted">SISU • BUILD 0.1.0</small>
-      </div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <div class="crumb">CAMPAIGNS <span>/</span> FINLAND <span>/</span> <b>JOENSUU</b></div>
-        <div class="top-actions"><span class="clock" id="clock">LOCAL TIME</span><span class="avatar">DY</span></div>
-      </header>
-      <section class="page-head">
-        <div><div class="eyebrow">FINNISH INTELLIGENCE • EASTERN FINLAND</div><h1 id="page-title">Regional overview</h1><p id="page-subtitle">Joensuu Regional Intelligence Office · Wednesday, 23 December 2026</p></div>
-        <div class="head-status"><span class="live-dot"></span> OFFICE STATUS <b>OPERATIONAL</b></div>
-      </section>
-
-      <section id="view-overview" class="view">
-        <div class="hero">
-          <div class="hero-copy"><div class="eyebrow light">MORNING SITUATION</div><h2>Understand.<br>Assess. Protect.</h2><p>Regional intelligence picture and office priorities.</p><div class="hero-meta"><span>◷ 08:15 EET</span><span>•</span><span>JOENSUU, FINLAND</span></div></div>
-          <div class="hero-art"><div class="sun"></div><div class="pine pine-a"></div><div class="pine pine-b"></div><div class="pine pine-c"></div><div class="lake"></div><div class="hero-coordinate">62°36'N&nbsp; 29°45'E</div></div>
-        </div>
-        <div class="stat-grid">
-          <article class="stat-card"><div class="stat-label">ACTIVE INVESTIGATIONS <span class="stat-icon blue">▤</span></div><strong>02</strong><small>One preliminary lead</small></article>
-          <article class="stat-card"><div class="stat-label">HUMAN SOURCES <span class="stat-icon gold">◎</span></div><strong>04</strong><small>Across four access areas</small></article>
-          <article class="stat-card"><div class="stat-label">OFFICE PERSONNEL <span class="stat-icon blue">♙</span></div><strong>07</strong><small>Joensuu and Kuopio</small></article>
-          <article class="stat-card"><div class="stat-label">OPEN REPORTS <span class="stat-icon amber">▧</span></div><strong id="report-count">03</strong><small>Awaiting review</small></article>
-        </div>
-        <div class="content-grid">
-          <article class="panel">
-            <div class="panel-head"><div><div class="eyebrow">PRIORITY INTELLIGENCE</div><h3>Active investigations</h3></div><button class="text-button" data-go="cases">View all →</button></div>
-            <div id="case-preview" class="case-list"></div>
-          </article>
-          <article class="panel">
-            <div class="panel-head"><div><div class="eyebrow">OFFICE ACTIVITY</div><h3>Latest reporting</h3></div><button class="text-button" data-go="reports">Inbox →</button></div>
-            <div id="report-preview" class="activity-list"></div>
-          </article>
-        </div>
-        <div class="content-grid lower-grid">
-          <article class="panel">
-            <div class="panel-head"><div><div class="eyebrow">AREA OF RESPONSIBILITY</div><h3>Eastern Finland</h3></div><span class="tag tag-blue">REGIONAL</span></div>
-            <div class="map-placeholder"><div class="map-lines"></div><span class="map-label joensuu">● JOENSUU</span><span class="map-label kuopio">● KUOPIO</span><span class="map-label border">FINNISH–RUSSIAN BORDER</span><span class="map-note">SCHEMATIC REGIONAL VIEW</span></div>
-          </article>
-          <article class="panel priorities">
-            <div class="panel-head"><div><div class="eyebrow">DIRECTOR'S GUIDANCE</div><h3>Current priorities</h3></div><span class="tag tag-gold">OFFICE</span></div>
-            <ul><li><span class="priority-dot red"></span>Counterintelligence and threat assessment</li><li><span class="priority-dot gold"></span>Russian state activity and influence</li><li><span class="priority-dot blue"></span>Transportation and regional infrastructure</li><li><span class="priority-dot green"></span>Ukraine and wider European security</li></ul>
-            <div class="director-note"><b>AINO KORHONEN</b><p>Maintain a clear distinction between established facts, source reporting and analytical judgment.</p></div>
-          </article>
-        </div>
-      </section>
-
-      <section id="view-cases" class="view hidden">
-        <div class="section-intro"><div><div class="eyebrow">CASE MANAGEMENT</div><h2>Investigations</h2><p>Persistent campaign register. Select a case to inspect its current record.</p></div><span class="tag tag-blue">2 RECORDS</span></div>
-        <div id="case-full" class="case-grid"></div>
-      </section>
-      <section id="view-personnel" class="view hidden">
-        <div class="section-intro"><div><div class="eyebrow">OFFICE DIRECTORY</div><h2>Personnel</h2><p>Joensuu Regional Intelligence Office · Seven assigned personnel.</p></div></div>
-        <div id="people-grid" class="people-grid"></div>
-      </section>
-      <section id="view-sources" class="view hidden">
-        <div class="section-intro"><div><div class="eyebrow">HUMAN INTELLIGENCE</div><h2>Source register</h2><p>Independent sources. Reliability and access are assessed separately.</p></div><span class="tag tag-gold">4 SOURCES</span></div>
-        <div class="panel table-panel"><table><thead><tr><th>DESIGNATION</th><th>ACCESS AREA</th><th>STATUS</th><th>ASSESSMENT</th></tr></thead><tbody id="source-table"></tbody></table></div>
-        <p class="footnote">All source identities and reporting histories in SISU are fictional.</p>
-      </section>
-      <section id="view-reports" class="view hidden">
-        <div class="section-intro"><div><div class="eyebrow">INCOMING INTELLIGENCE</div><h2>Reporting inbox</h2><p>Illustrative simulation reports. Mark items reviewed as you process them.</p></div><span class="tag tag-amber" id="inbox-tag">3 UNREVIEWED</span></div>
-        <div id="report-full" class="report-list"></div>
-      </section>
-      <footer><span>SISU <b>0.1.0</b> · FINLAND CAMPAIGN</span><span>FICTIONAL TRAINING & ENTERTAINMENT SIMULATION</span></footer>
-    </main>
-  </div>
-  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card"><button id="modal-close" class="modal-close">×</button><div id="modal-content"></div></div></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="crest"><span></span></div><div><strong>SISU</strong><small>FINNISH INTELLIGENCE SIMULATION</small></div></div>
+ <div class="campaign"><span class="flag"><i></i></span><div><b>FINLAND</b><small>National campaign · 2026</small></div><span class="pulse"></span></div>
+ <div class="side-label">JOENSUU REGIONAL OFFICE</div>
+ <nav><button class="nav active" data-view="overview">◫ &nbsp; Situation room</button><button class="nav" data-view="reports">▤ &nbsp; Incoming reporting <em id="nav-reports">03</em></button><button class="nav" data-view="cases">◈ &nbsp; Investigations <em>02</em></button><button class="nav" data-view="people">♙ &nbsp; Personnel <em>08</em></button><button class="nav" data-view="sources">◎ &nbsp; Source register <em>04</em></button></nav>
+ <div class="side-bottom"><div class="secure"><span>◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional case data only</small></div></div><div class="build">SISU · OPERATIONS BUILD 0.2</div></div>
+</aside>
+<main>
+<header><div class="crumb">CAMPAIGNS <b>/</b> FINLAND <b>/</b> JOENSUU</div><div class="topright"><span id="localclock">--:--</span><span class="user">DY</span></div></header>
+<section class="heading"><div><div class="eyebrow">TILANNEKUVA · REGIONAL INTELLIGENCE PICTURE</div><h1 id="viewtitle">Situation room</h1><p>Joensuu Regional Intelligence Office <span>·</span> Wednesday, 23 December 2026</p></div><div class="office-state"><span class="pulse"></span><div><small>OFFICE STATUS</small><b>OPERATIONAL</b></div></div></section>
+<section id="overview" class="view">
+ <div class="masthead"><div class="mast-copy"><div class="eyebrow pale">SUOMI · FINLAND</div><h2>Understand.<br>Assess. Protect.</h2><p>Security through clarity, judgment and resilience.</p><div class="mast-meta"><span>◷ SIMULATED DAY 001</span><span>JOENSUU · EASTERN FINLAND</span></div></div><div class="landscape"><div class="crossflag"><span></span><i></i></div><div class="sun"></div><div class="ridge r1"></div><div class="ridge r2"></div><div class="water"></div><div class="tree t1"></div><div class="tree t2"></div><div class="tree t3"></div><label>62°36′N &nbsp; 29°45′E</label></div></div>
+ <div class="stats"><article><small>ACTIVE INVESTIGATIONS</small><b>02</b><span>1 preliminary lead</span></article><article><small>HUMAN SOURCES</small><b>04</b><span>4 access areas</span></article><article><small>OFFICE PERSONNEL</small><b>08</b><span>Joensuu & Kuopio</span></article><article><small>AWAITING REVIEW</small><b id="open-count">03</b><span>Incoming reports</span></article></div>
+ <div class="grid-main">
+  <article class="panel"><div class="panelhead"><div><small>DIRECTOR'S DESK</small><h3>Pending attention</h3></div><span class="pill amber">AWAITING DOYLE</span></div><div class="decision"><div class="decision-icon">!</div><div><b>FI-002 · Preliminary counterintelligence lead</b><p>Aino Korhonen requests your view on the proposed scope of the preliminary assessment. No espionage has been established.</p><button class="link" data-case="FI-002">Review case brief →</button></div></div><div class="panelfoot">Consequential decisions remain with the Strategic Intelligence Officer.</div></article>
+  <article class="panel"><div class="panelhead"><div><small>OFFICE ACTIVITY</small><h3>Latest developments</h3></div><button class="link" data-view="reports">All reporting →</button></div><div id="activity" class="activity"></div></article>
+ </div>
+ <div class="grid-main lower">
+  <article class="panel"><div class="panelhead"><div><small>AREA OF RESPONSIBILITY</small><h3>Eastern Finland</h3></div><span class="pill blue">REGIONAL</span></div><div class="map"><div class="lake l1"></div><div class="lake l2"></div><div class="borderline"></div><span class="place jo">● JOENSUU</span><span class="place ku">● KUOPIO</span><span class="mapcaption">SCHEMATIC REGIONAL VIEW · NOT NAVIGATIONAL</span></div></article>
+  <article class="panel"><div class="panelhead"><div><small>AINO KORHONEN · REGIONAL DIRECTOR</small><h3>Office priorities</h3></div></div><ul class="priorities"><li><i class="red"></i> Counterintelligence and threat assessment</li><li><i class="gold"></i> Russian state activity and influence</li><li><i class="blue"></i> Transportation and regional infrastructure</li><li><i class="green"></i> Ukraine and European security</li></ul><blockquote>“Maintain a clear distinction between established facts, source reporting and analytical judgment.”</blockquote></article>
+ </div>
+ <div class="engine-note"><span>◷</span><div><b>SIMULATION CLOCK · ONE REAL DAY = ONE SIMULATED DAY</b><p>This dashboard is the operations interface. Background progression, scheduled reporting and phone push notifications require the next backend integration; they are not active in this static build.</p></div><span class="pill amber">ENGINE CONNECTION PENDING</span></div>
+</section>
+<section id="reports" class="view hidden"><div class="sectionhead"><div><small>INCOMING INTELLIGENCE</small><h2>Reporting inbox</h2><p>Review reporting, preserve uncertainty and distinguish source claims from assessment.</p></div><span class="pill amber" id="inboxcount">03 UNREVIEWED</span></div><div id="reportlist" class="reportlist"></div></section>
+<section id="cases" class="view hidden"><div class="sectionhead"><div><small>CASE MANAGEMENT</small><h2>Investigations</h2><p>Current case records and central analytical questions.</p></div><span class="pill blue">02 RECORDS</span></div><div id="caselist" class="casegrid"></div></section>
+<section id="people" class="view hidden"><div class="sectionhead"><div><small>OFFICE DIRECTORY</small><h2>Personnel</h2><p>Joensuu Regional Intelligence Office · eight assigned personnel.</p></div></div><div id="peoplelist" class="peoplegrid"></div></section>
+<section id="sources" class="view hidden"><div class="sectionhead"><div><small>HUMAN INTELLIGENCE</small><h2>Source register</h2><p>Independent sources. Reliability and access are assessed separately.</p></div><span class="pill blue">04 SOURCES</span></div><div class="panel tablewrap"><table><thead><tr><th>DESIGNATION</th><th>ACCESS AREA</th><th>STATUS</th><th>ASSESSMENT</th></tr></thead><tbody id="sourcerows"></tbody></table></div></section>
+<footer><b>SISU</b> · FINLAND CAMPAIGN <span>FICTIONAL TRAINING & ENTERTAINMENT SIMULATION</span></footer>
+</main></div>
+<div class="modal hidden" id="modal"><div class="modalbox"><button id="close">×</button><div id="modalbody"></div></div></div><script src="app.js"></script>
+</body></html>

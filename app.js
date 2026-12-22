@@ -1,53 +1,24 @@
-const cases = [
- {id:"FI-001-C",name:"Black Sea Meridian Group",status:"ACTIVE",tag:"tag-amber",summary:"Assessment of Northern European investment strategy, Northbridge Strategic Holdings, financial relationships and potential political direction.",question:"Is this ordinary commercial expansion, politically connected business activity, or a politically directed project?",hypotheses:["Ordinary commercial expansion","Politically connected commercial activity","Politically directed strategic project"]},
- {id:"FI-002",name:"Preliminary Counterintelligence Lead",status:"PRELIMINARY",tag:"tag-red",summary:"Undeclared relationship between a government contractor employee and a Russian business contact. No espionage has been established.",question:"What is the nature of the relationship, and was protected information disclosed?",hypotheses:["Personal or commercial relationship","Undeclared conflict of interest","Possible foreign intelligence involvement"]}
+const cases=[
+{id:'FI-001-C',name:'Black Sea Meridian Group',status:'ACTIVE',tone:'amber',summary:'Assessment of Northern European investment strategy, Northbridge Strategic Holdings, financial relationships and potential political direction.',question:'Is this ordinary commercial expansion, politically connected business activity, or a politically directed project?',hypotheses:['Ordinary commercial expansion','Politically connected commercial activity','Politically directed strategic project']},
+{id:'FI-002',name:'Preliminary Counterintelligence Lead',status:'PRELIMINARY',tone:'red',summary:'Undeclared relationship between a Finnish government contractor employee and a Russian business contact. No espionage has been established.',question:'What is the nature of the relationship, and was protected information disclosed?',hypotheses:['Personal or commercial relationship','Undeclared conflict of interest','Possible foreign intelligence involvement']}
 ];
-const people = [
- ["AK","Aino Korhonen","Regional Director","Joensuu"],["DY","Doyle Young","Strategic Intelligence Officer / CI Lead","Joensuu"],["ML","Mikael Laine","Senior Analyst — Russia","Joensuu"],["SB","Sofia Berg","HUMINT & Foreign Liaison","Joensuu"],["AN","Antti Nieminen","Security & Counterintelligence","Joensuu"],["LK","Leena Kallio","Senior Field Officer","Joensuu"],["JM","Jari Mäkinen","Field Officer","Joensuu"],["ER","Emilia Rantanen","Junior Field Officer","Kuopio"]
+const people=[['AK','Aino Korhonen','Regional Director','Joensuu'],['DY','Doyle Young','Strategic Intelligence Officer / CI Lead','Joensuu'],['ML','Mikael Laine','Senior Analyst — Russia','Joensuu'],['SB','Sofia Berg','HUMINT & Foreign Liaison','Joensuu'],['AN','Antti Nieminen','Security & Counterintelligence','Joensuu'],['LK','Leena Kallio','Senior Field Officer','Joensuu'],['JM','Jari Mäkinen','Field Officer','Joensuu'],['ER','Emilia Rantanen','Junior Field Officer','Kuopio']];
+const sources=[['FI-09','Cross-border commercial networks','Established','Access established'],['FI-17','Logistics and industrial property','Established','Access established'],['FI-22','Academic and civil society','Developing','Reliability under assessment'],['FI-31','Transportation sector','Unassessed','Access and reliability unknown']];
+const reports=[
+{id:'RPT-261223-01',title:'Overnight regional security summary',origin:'Regional monitoring desk',time:'07:40 EET',type:'SITUATION REPORT',summary:'Routine overnight summary. No independently confirmed development requiring immediate escalation.',reviewed:false},
+{id:'RPT-261223-02',title:'FI-17 — Commercial property reporting',origin:'HUMINT reporting channel',time:'07:52 EET',type:'SOURCE REPORT',summary:'A source update concerning regional commercial property activity has been logged. Details require source evaluation and corroboration.',reviewed:false},
+{id:'RPT-261223-03',title:'Ukraine and wider European security',origin:'Mikael Laine · Strategic Analysis',time:'08:05 EET',type:'ANALYTIC NOTE',summary:'A short assessment has been circulated for the morning meeting. Confirmed developments and analytical implications are separated in the full note.',reviewed:false}
 ];
-const sources = [
- ["FI-09","Cross-border commercial networks","Established","Access established"],
- ["FI-17","Logistics and industrial property","Established","Access established"],
- ["FI-22","Academic and civil society","Developing","Reliability under assessment"],
- ["FI-31","Transportation sector","Unassessed","Access and reliability unknown"]
-];
-const reports = [
- {id:"RPT-261223-01",title:"Overnight regional security summary",origin:"Regional monitoring desk",time:"07:40 EET",type:"SITUATION REPORT",summary:"Routine overnight summary. No independently confirmed development requiring immediate escalation.",reviewed:false},
- {id:"RPT-261223-02",title:"FI-17 — Commercial property reporting",origin:"HUMINT reporting channel",time:"07:52 EET",type:"SOURCE REPORT",summary:"A source update concerning regional commercial property activity has been logged. Details require source evaluation and corroboration.",reviewed:false},
- {id:"RPT-261223-03",title:"Ukraine and wider European security",origin:"Strategic analysis desk",time:"08:05 EET",type:"ANALYTIC NOTE",summary:"Mikael Laine has circulated a short assessment for the morning meeting. Distinguish confirmed developments from analytical implications.",reviewed:false}
-];
-const $=s=>document.querySelector(s);
-let activeView="overview";
-function showView(view){
- activeView=view;
- document.querySelectorAll(".view").forEach(v=>v.classList.add("hidden"));
- $("#view-"+view).classList.remove("hidden");
- document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
- const titles={overview:["Regional overview","Joensuu Regional Intelligence Office · Wednesday, 23 December 2026"],cases:["Investigations","Case register and analytical questions"],personnel:["Personnel","Office directory and assignments"],sources:["Source register","Human intelligence source records"],reports:["Reporting inbox","Incoming intelligence and office correspondence"]};
- $("#page-title").textContent=titles[view][0];$("#page-subtitle").textContent=titles[view][1];
-}
-function renderCases(){
- $("#case-preview").innerHTML=cases.map(c=>`<div class="case-row"><div><b>${c.id} · ${c.name}</b><p>${c.summary}</p></div><span class="tag ${c.tag}">${c.status}</span></div>`).join("");
- $("#case-full").innerHTML=cases.map(c=>`<article class="case-card"><span class="case-id">${c.id}</span><span class="tag ${c.tag}" style="float:right">${c.status}</span><h3>${c.name}</h3><p>${c.summary}</p><div class="eyebrow">CENTRAL QUESTION</div><p>${c.question}</p><button class="text-button" data-case="${c.id}">Open case record →</button></article>`).join("");
-}
-function renderReports(){
- const saved=JSON.parse(localStorage.getItem("sisuReviewed")||"[]");
- reports.forEach(r=>r.reviewed=saved.includes(r.id));
- $("#report-count").textContent=reports.filter(r=>!r.reviewed).length.toString().padStart(2,"0");
- $("#inbox-tag").textContent=`${reports.filter(r=>!r.reviewed).length} UNREVIEWED`;
- $("#report-preview").innerHTML=reports.slice(0,3).map(r=>`<div class="activity-item"><div class="activity-mark">▧</div><div><b>${r.title}</b><p>${r.origin}</p><time>${r.time}</time></div></div>`).join("");
- $("#report-full").innerHTML=reports.map(r=>`<article class="report-card ${r.reviewed?"reviewed":""}"><div><div class="meta">${r.type} · ${r.id} · ${r.time}</div><h3>${r.title}</h3><p>${r.summary}</p><p>Origin: ${r.origin}</p></div><button class="text-button" data-review="${r.id}">${r.reviewed?"Reviewed ✓":"Mark reviewed →"}</button></article>`).join("");
-}
-function renderPeople(){$("#people-grid").innerHTML=people.map(p=>`<article class="person-card"><div class="person-initial">${p[0]}</div><div><b>${p[1]}</b><small>${p[2]}<br>${p[3]}</small></div></article>`).join("")}
-function renderSources(){$("#source-table").innerHTML=sources.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td><span class="tag ${s[2]==="Established"?"tag-green":s[2]==="Developing"?"tag-amber":"tag-blue"}">${s[2].toUpperCase()}</span></td><td>${s[3]}</td></tr>`).join("")}
-function openCase(id){const c=cases.find(x=>x.id===id);$("#modal-content").innerHTML=`<div class="eyebrow">FICTIONAL CASE RECORD · ${c.id}</div><h2>${c.name}</h2><span class="tag ${c.tag}">${c.status}</span><p>${c.summary}</p><h3>Central question</h3><p>${c.question}</p><h3>Competing hypotheses</h3><ol>${c.hypotheses.map(h=>`<li>${h}</li>`).join("")}</ol><p class="footnote">No hypothesis is presumed correct. Update the campaign record as new reporting is assessed.</p>`;$("#modal").classList.remove("hidden")}
-document.addEventListener("click",e=>{
- const nav=e.target.closest("[data-view]");if(nav)showView(nav.dataset.view);
- const go=e.target.closest("[data-go]");if(go)showView(go.dataset.go);
- const c=e.target.closest("[data-case]");if(c)openCase(c.dataset.case);
- const rev=e.target.closest("[data-review]");if(rev){const saved=JSON.parse(localStorage.getItem("sisuReviewed")||"[]");if(!saved.includes(rev.dataset.review))saved.push(rev.dataset.review);localStorage.setItem("sisuReviewed",JSON.stringify(saved));renderReports()}
-});
-$("#modal-close").addEventListener("click",()=>$("#modal").classList.add("hidden"));
-$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")$("#modal").classList.add("hidden")});
-renderCases();renderPeople();renderSources();renderReports();
-function tick(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+" LOCAL"}tick();setInterval(tick,30000);
+const $=s=>document.querySelector(s);let active='overview';
+function saved(){try{return JSON.parse(localStorage.getItem('sisuReviewedV2')||'[]')}catch{return []}}
+function render(){const done=saved();reports.forEach(r=>r.reviewed=done.includes(r.id));$('#open-count').textContent=String(reports.filter(r=>!r.reviewed).length).padStart(2,'0');$('#nav-reports').textContent=String(reports.filter(r=>!r.reviewed).length).padStart(2,'0');$('#inboxcount').textContent=`${reports.filter(r=>!r.reviewed).length} UNREVIEWED`;
+$('#activity').innerHTML=reports.map(r=>`<div class="activity-row"><div class="activity-icon">▤</div><div><b>${r.title}</b><p>${r.origin}</p><time>${r.time} · ${r.type}</time></div></div>`).join('');
+$('#reportlist').innerHTML=reports.map(r=>`<article class="reportcard ${r.reviewed?'reviewed':''}"><div><div class="meta">${r.type} · ${r.id} · ${r.time}</div><h3>${r.title}</h3><p>${r.summary}</p><p>Origin: ${r.origin}</p></div><button class="review" data-review="${r.id}">${r.reviewed?'Reviewed ✓':'Mark reviewed →'}</button></article>`).join('');
+$('#caselist').innerHTML=cases.map(c=>`<article class="casecard"><span class="pill ${c.tone==='red'?'amber':'blue'}">${c.status}</span><div class="meta">${c.id}</div><h3>${c.name}</h3><p>${c.summary}</p><div class="question"><div class="meta">CENTRAL QUESTION</div><p>${c.question}</p></div><button class="link" data-case="${c.id}">Open case record →</button></article>`).join('');
+$('#peoplelist').innerHTML=people.map(p=>`<article class="person"><div class="initial">${p[0]}</div><div><b>${p[1]}</b><small>${p[2]}<br>${p[3]}</small></div></article>`).join('');
+$('#sourcerows').innerHTML=sources.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td><span class="tag ${s[2]==='Established'?'green':s[2]==='Developing'?'amber':'blue'}">${s[2].toUpperCase()}</span></td><td>${s[3]}</td></tr>`).join('')}
+function view(v){active=v;document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$('#'+v).classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('#viewtitle').textContent=({overview:'Situation room',reports:'Reporting inbox',cases:'Investigations',people:'Personnel',sources:'Source register'})[v]}
+function caseModal(id){const c=cases.find(x=>x.id===id);$('#modalbody').innerHTML=`<div class="eyebrow">FICTIONAL CASE RECORD · ${c.id}</div><h2>${c.name}</h2><p>${c.summary}</p><h3>Central question</h3><p>${c.question}</p><h3>Competing hypotheses</h3><ol>${c.hypotheses.map(x=>`<li>${x}</li>`).join('')}</ol><p>These are working hypotheses, not findings. No conclusion should be reached without corroborated reporting and appropriate authorization.</p>`;$('#modal').classList.remove('hidden')}
+document.addEventListener('click',e=>{const n=e.target.closest('[data-view]');if(n)view(n.dataset.view);const c=e.target.closest('[data-case]');if(c)caseModal(c.dataset.case);const r=e.target.closest('[data-review]');if(r){const d=saved();if(!d.includes(r.dataset.review))d.push(r.dataset.review);localStorage.setItem('sisuReviewedV2',JSON.stringify(d));render()}});
+$('#close').onclick=()=>$('#modal').classList.add('hidden');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.add('hidden')};
+function clock(){const d=new Date();$('#localclock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' LOCAL'}clock();setInterval(clock,30000);render();
