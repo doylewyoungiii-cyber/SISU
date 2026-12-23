@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b2b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/sisu-mark.svg"><title>SISU | Finnish Intelligence Simulation</title><link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b2b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/sisu-mark.svg"><title>SISU | Finnish Intelligence Simulation</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
 <div class="app">
@@ -10,7 +10,7 @@
  <div class="campaign"><span class="flag"><i></i></span><div><b>SUOMI · FINLAND</b><small>Independent national campaign · 2026</small></div><span class="pulse"></span></div>
  <div class="side-label">JOENSUU REGIONAL OFFICE · EASTERN FINLAND</div>
  <nav><button class="nav active" data-view="overview">◫ &nbsp; Situation room</button><button class="nav" data-view="reports">▤ &nbsp; Incoming reporting <em id="nav-reports">03</em></button><button class="nav" data-view="cases">◈ &nbsp; Investigations <em>02</em></button><button class="nav" data-view="people">♙ &nbsp; Personnel <em>08</em></button><button class="nav" data-view="sources">◎ &nbsp; Source register <em>04</em></button></nav>
- <div class="side-bottom"><div class="secure"><span>◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional case data only</small></div></div><div class="build">SISU · INTERACTIVE REPORTING 0.6</div></div>
+ <div class="side-bottom"><div class="secure"><span>◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional case data only</small></div></div><div class="build">SISU · REGIONAL INTELLIGENCE 0.7</div></div>
 </aside>
 <main>
 <header><div class="crumb">CAMPAIGNS <b>/</b> FINLAND <b>/</b> JOENSUU</div><div class="topright"><span id="localclock">--:--</span><span class="user">DY</span></div></header>
@@ -23,7 +23,11 @@
   <article class="panel"><div class="panelhead"><div><small>OFFICE ACTIVITY</small><h3>Latest developments</h3></div><button class="link" data-view="reports">All reporting →</button></div><div id="activity" class="activity"></div></article>
  </div>
  <div class="grid-main lower">
-  <article class="panel"><div class="panelhead"><div><small>AREA OF RESPONSIBILITY</small><h3>Eastern Finland</h3></div><span class="pill blue">REGIONAL</span></div><div class="map"><div class="lake l1"></div><div class="lake l2"></div><div class="borderline"></div><span class="place jo">● JOENSUU</span><span class="place ku">● KUOPIO</span><span class="mapcaption">SCHEMATIC REGIONAL VIEW · NOT NAVIGATIONAL</span></div></article>
+  <article class="panel"><div class="panelhead"><div><small>AREA OF RESPONSIBILITY</small><h3>Eastern Finland</h3></div><span class="pill blue">REGIONAL</span></div><div class="map-shell">
+   <div class="map-toolbar"><div class="map-tabs"><button class="map-style active" data-map-style="dark">Operations</button><button class="map-style" data-map-style="light">Cartographic</button></div><div class="map-layers"><label><input type="checkbox" id="layer-cities" checked> Cities</label><label><input type="checkbox" id="layer-cases" checked> Case markers</label><label><input type="checkbox" id="layer-regional" checked> Regional context</label></div></div>
+   <div id="sisu-map" role="img" aria-label="Interactive map of eastern Finland showing Joensuu, Kuopio and regional context"></div>
+   <div class="map-legend"><span><i class="legend-city"></i> City</span><span><i class="legend-case"></i> Fictional case context</span><span class="map-credit">Map data © OpenStreetMap contributors</span></div>
+  </div></article>
   <article class="panel"><div class="panelhead"><div><small>AINO KORHONEN · REGIONAL DIRECTOR</small><h3>Office priorities</h3></div></div><ul class="priorities"><li><i class="red"></i> Counterintelligence and threat assessment</li><li><i class="gold"></i> Russian state activity and influence</li><li><i class="blue"></i> Transportation and regional infrastructure</li><li><i class="green"></i> Ukraine and European security</li></ul><blockquote>“Maintain a clear distinction between established facts, source reporting and analytical judgment.”</blockquote></article>
  </div>
  <div class="engine-note"><span>◷</span><div><b>SIMULATION CLOCK · ONE REAL DAY = ONE SIMULATED DAY</b><p>This dashboard is the operations interface. Background progression, scheduled reporting and phone push notifications require the next backend integration; they are not active in this static build.</p></div><span class="pill amber">SCHEDULED ENGINE</span></div>
@@ -51,5 +55,5 @@
 <section id="sources" class="view hidden"><div class="sectionhead"><div><small>HUMAN INTELLIGENCE</small><h2>Source register</h2><p>Independent sources. Reliability and access are assessed separately.</p></div><span class="pill blue">04 SOURCES</span></div><div class="panel tablewrap"><table><thead><tr><th>DESIGNATION</th><th>ACCESS AREA</th><th>STATUS</th><th>ASSESSMENT</th></tr></thead><tbody id="sourcerows"></tbody></table></div></section>
 <footer><b>SISU</b> · FINLAND CAMPAIGN <span>FICTIONAL TRAINING & ENTERTAINMENT SIMULATION</span></footer>
 </main></div>
-<div class="modal hidden" id="modal"><div class="modalbox"><button id="close">×</button><div id="modalbody"></div></div></div><script src="app.js"></script>
+<div class="modal hidden" id="modal"><div class="modalbox"><button id="close">×</button><div id="modalbody"></div></div></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="backend-config.js"></script><script src="app.js"></script>
 </body></html>

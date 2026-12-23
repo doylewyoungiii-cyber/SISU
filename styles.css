@@ -105,3 +105,22 @@ footer{border-top:1px solid #d5e0e6}
 .situation-log .log-item b{display:block;color:#1a4056;font-size:13px}
 .situation-log .log-item small{color:#718493}
 @media(max-width:650px){.report-actions{align-items:stretch}.report-open,.report-actions .review{flex:1}}
+
+/* SISU 0.7 — high-detail regional map */
+.map-shell{border:1px solid #d4e0e6;border-radius:9px;overflow:hidden;background:#f4f7f8}
+.map-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#f8fafb;border-bottom:1px solid #dbe4e8}
+.map-tabs{display:flex;gap:5px}
+.map-style{border:1px solid #cbd8df;background:#fff;color:#35566a;padding:7px 11px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer}
+.map-style.active{background:#123b54;color:#fff;border-color:#123b54}
+.map-layers{display:flex;gap:12px;flex-wrap:wrap}
+.map-layers label{font-size:11px;color:#526b79;display:flex;gap:5px;align-items:center}
+#sisu-map{height:410px;width:100%;z-index:1;background:#dce8ec}
+.map-legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap;padding:9px 12px;font-size:10px;color:#657b88;background:#f8fafb}
+.map-legend span{display:flex;align-items:center;gap:6px}
+.map-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend-city{background:#1d688c}.legend-case{background:#c69e4c}
+.map-credit{margin-left:auto}
+.leaflet-popup-content-wrapper{border-radius:7px}
+.sisu-popup b{display:block;color:#123b54;margin-bottom:4px}
+.sisu-popup small{color:#637b89}
+@media(max-width:650px){#sisu-map{height:330px}.map-toolbar{align-items:flex-start}.map-credit{margin-left:0}}

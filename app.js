@@ -249,3 +249,67 @@ document.addEventListener('click',e=>{
  }
  if(e.target.closest('#return-inbox')){$('#modal').classList.add('hidden');view('reports')}
 });
+
+
+// SISU 0.7 — interactive geographic intelligence picture.
+let sisuMap=null, cityLayer=null, caseLayer=null, regionalLayer=null, mapTiles=null;
+const mapTileSets={
+ dark:{url:'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',attr:'&copy; OpenStreetMap contributors &copy; CARTO'},
+ light:{url:'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',attr:'&copy; OpenStreetMap contributors'}
+};
+function initSisuMap(){
+ const el=document.getElementById('sisu-map');
+ if(!el||!window.L||sisuMap)return;
+ sisuMap=L.map(el,{scrollWheelZoom:false,zoomControl:true}).setView([62.65,29.45],7);
+ setMapTiles('dark');
+ cityLayer=L.layerGroup().addTo(sisuMap);
+ caseLayer=L.layerGroup().addTo(sisuMap);
+ regionalLayer=L.layerGroup().addTo(sisuMap);
+ const cities=[
+  {name:'Joensuu',coords:[62.6010,29.7636],note:'Regional office · North Karelia'},
+  {name:'Kuopio',coords:[62.8924,27.6770],note:'Field office · Emilia Rantanen'},
+  {name:'Lappeenranta',coords:[61.0587,28.1887],note:'South Karelia regional centre'},
+  {name:'Mikkeli',coords:[61.6886,27.2723],note:'South Savo regional centre'},
+  {name:'Kitee',coords:[62.1000,30.1500],note:'North Karelia'},
+  {name:'Lieksa',coords:[63.3167,30.0167],note:'North Karelia'}
+ ];
+ cities.forEach(c=>L.circleMarker(c.coords,{radius:6,color:'#e8f4fa',weight:2,fillColor:'#267ba0',fillOpacity:1}).bindPopup(`<div class="sisu-popup"><b>${c.name}</b><small>${c.note}</small></div>`).addTo(cityLayer));
+ L.circleMarker([62.6010,29.7636],{radius:10,color:'#d8b866',weight:2,fillColor:'#d8b866',fillOpacity:.18}).bindPopup('<div class="sisu-popup"><b>Joensuu Regional Intelligence Office</b><small>Fictional campaign headquarters</small></div>').addTo(regionalLayer);
+ L.circleMarker([62.8924,27.6770],{radius:9,color:'#d8b866',weight:2,fillColor:'#d8b866',fillOpacity:.16}).bindPopup('<div class="sisu-popup"><b>Kuopio field office</b><small>Fictional campaign location</small></div>').addTo(regionalLayer);
+ L.marker([62.48,30.0],{icon:L.divIcon({className:'sisu-map-pin',html:'<span style="display:block;width:13px;height:13px;background:#c79e4b;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #333"></span>',iconSize:[13,13]})}).bindPopup('<div class="sisu-popup"><b>FI-002 · Regional context</b><small>Fictional case marker. Approximate regional placement only; not an actual subject or site location.</small></div>').addTo(caseLayer);
+ L.marker([61.75,29.0],{icon:L.divIcon({className:'sisu-map-pin',html:'<span style="display:block;width:13px;height:13px;background:#c79e4b;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #333"></span>',iconSize:[13,13]})}).bindPopup('<div class="sisu-popup"><b>FI-001-C · Regional context</b><small>Fictional case marker. Approximate regional placement only; no real company location is implied.</small></div>').addTo(caseLayer);
+ bindMapLayers();
+ document.querySelectorAll('[data-map-style]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-map-style]').forEach(x=>x.classList.toggle('active',x===b));setMapTiles(b.dataset.mapStyle)}));
+}
+function setMapTiles(style){
+ if(!sisuMap||!window.L)return;
+ if(mapTiles)sisuMap.removeLayer(mapTiles);
+ const t=mapTileSets[style]||mapTileSets.dark;
+ mapTiles=L.tileLayer(t.url,{maxZoom:18,attribution:t.attr}).addTo(sisuMap);
+}
+function bindMapLayers(){
+ [['layer-cities',cityLayer],['layer-cases',caseLayer],['layer-regional',regionalLayer]].forEach(([id,layer])=>{
+  const el=document.getElementById(id);if(!el)return;
+  el.addEventListener('change',()=>{if(el.checked){if(!sisuMap.hasLayer(layer))sisuMap.addLayer(layer)}else if(sisuMap.hasLayer(layer))sisuMap.removeLayer(layer)});
+ });
+}
+document.querySelectorAll('[data-view="overview"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{if(sisuMap)sisuMap.invalidateSize();else initSisuMap()},120)));
+window.addEventListener('load',()=>setTimeout(initSisuMap,250));
+
+// Optional shared persistence adapter. Local mode remains fully functional until configured.
+const SISU_BACKEND=window.SISU_BACKEND_CONFIG||{};
+async function initSharedPersistence(){
+ const status=document.getElementById('backend-status');
+ if(!SISU_BACKEND.url||!SISU_BACKEND.anonKey||!window.supabase){if(status)status.textContent='LOCAL + GITHUB STATE';return}
+ try{
+  const client=window.supabase.createClient(SISU_BACKEND.url,SISU_BACKEND.anonKey);
+  window.sisuSharedClient=client;
+  if(status)status.textContent='DATABASE CONNECTED';
+  const state=await client.from('campaign_state').select('*').eq('campaign_id','FIN-JOENSUU').maybeSingle();
+  if(state.error)throw state.error;
+  const s=state.data;
+  const statusText=document.getElementById('state-status');
+  if(s&&statusText)statusText.textContent='Shared campaign database connected · last updated '+(s.updated_at||'');
+ }catch(e){if(status)status.textContent='DATABASE CONNECTION ISSUE'}
+}
+initSharedPersistence();

@@ -1,20 +1,23 @@
-# SISU 0.6 — Interactive Intelligence Reporting
+# SISU 0.7 — Regional Intelligence & Shared Persistence Foundation
 
-## What changed
-- Incoming reports now open into full report dossiers.
-- Reports distinguish reported information, source/access, confidence, and analytical assessment.
-- Doyle can select a response from several options.
-- Each response creates a persistent local decision-log entry and, where applicable, a simulated office task or agenda item.
-- The scheduled GitHub Action now creates a substantive fictional report each day, rotating through FI-17, FI-001-C, FI-002, regional resilience, FI-22 and European security.
-- Daily report content includes decision options and simulated consequences.
+## Map
+The schematic panel has been replaced with an interactive Leaflet map centered on eastern Finland.
+- High-detail OpenStreetMap base map, including mapped roads, railways, settlements and water features.
+- Switchable dark operations and light cartographic basemaps.
+- Toggleable city, regional-office and fictional case-context layers.
+- Joensuu, Kuopio, Lappeenranta, Mikkeli, Kitee and Lieksa city markers.
+- Fictional case markers are deliberately approximate regional context, not actual subject or facility locations.
+- Map tiles require an internet connection. OpenStreetMap attribution is displayed.
 
 ## Install
-Upload the contents of this ZIP to the root of the existing SISU repository. Replace `index.html`, `styles.css`, `app.js`, and `.github/scripts/advance_campaign.py`. Preserve `.github/workflows/daily-cycle.yml`, `data`, `assets`, `manifest.webmanifest`, and `service-worker.js`. If the workflow file is unchanged, it can remain in place.
+Upload the contents of this ZIP to the root of the existing SISU repository. Replace `index.html`, `styles.css`, `app.js`, and `service-worker.js`. Add `backend-config.js` and `supabase-schema.sql`. Preserve the existing `.github`, `data`, and `assets` folders, including the scheduled workflow and daily report script.
 
-After commit, open Actions and run "SISU Daily Campaign Cycle" manually once to generate a new substantive report. Then open SISU and refresh campaign state. Existing server reports remain in `data/campaign-state.json`.
+## Shared database foundation
+This build includes a Supabase configuration placeholder and starter SQL schema. It does not connect to a database until you create a Supabase project, run `supabase-schema.sql` in its SQL editor, and enter the project URL and anon/public key in `backend-config.js`. Never put a service_role key in browser code. The current decision/task records remain local browser storage until authenticated write policies and synchronization are configured.
 
-## Persistence
-Decision history and office task queue are currently saved in browser localStorage. They are local to that browser/device and are not yet synchronized to GitHub or a shared database. Scheduled reports are stored server-side in `data/campaign-state.json`.
-
-## Simulation boundaries
-All case content and events are fictional. A report is not automatically a finding. Source reliability and information credibility are separate. No real-world operational actions are performed. Doyle retains control of consequential decisions.
+## Limits
+- GitHub Actions continues to advance the campaign and publish fictional daily reports.
+- The map uses public OpenStreetMap data; it is geographic context, not a live operational intelligence feed.
+- The Supabase adapter currently checks for a shared campaign-state connection; full two-way synchronization and authentication are a subsequent step.
+- Browser notifications are not background push notifications.
+- All case markers and reports are fictional. No real-world operational actions are performed.
