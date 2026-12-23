@@ -1,24 +1,32 @@
-# SISU 0.9 — Team Chat
+# SISU 1.0 — Campaign Memory
 
-## New in 0.9
-- Team Chat navigation and dedicated communications workspace.
-- Individual channels for Aino Korhonen, Mikael Laine, Sofia Berg, Antti Nieminen, Leena Kallio, Jari Mäkinen and Emilia Rantanen.
-- Distinct character profiles and role-specific responses.
-- Conversation history saved locally in the browser.
-- Optional secure AI endpoint integration.
+## What changed
+- Team Chat now passes a structured campaign-memory snapshot to the configured AI endpoint.
+- The snapshot includes active case briefs, source register, incoming reports, recent player decisions, situation progress and personnel roles.
+- Each staff member receives their own persona/role instructions and their own conversation history.
+- Individual staff conversations remain separate; campaign decisions are shared context.
+- Chat conversations can be exported as text files from the chat screen.
+- Local chat and situation history remain saved in browser localStorage.
 
-## Important distinction
-The default build uses a local scripted simulation response engine. It is useful for testing the interface and persona routing, but it is not a generative AI model and does not create genuinely new answers. The interface displays a note when this local mode is used.
+## Important: AI connection status
+This package does not include an AI model or API credential. With no endpoint configured, the interface uses the local character-response simulator. It is suitable for checking navigation, layout and role-specific interactions, but replies are scripted and are not genuinely generative.
 
-To enable genuinely generative conversations, configure a secure server-side endpoint and set its URL in `chat-config.js`. The endpoint should accept POST JSON:
-`{ "character": "AK", "message": "...", "context": { ... } }`
-and return JSON:
-`{ "reply": "..." }`
+To enable generative team members, deploy a secure server-side endpoint and set its URL in `chat-config.js`:
+`window.SISU_CHAT_CONFIG = { endpoint: "https://YOUR-SERVERLESS-ENDPOINT/chat" };`
 
-Do not place an OpenAI API key, Supabase service-role key, or other secret in `chat-config.js` or any browser-delivered file. The endpoint must hold credentials server-side, validate requests, enforce rate limits, and construct the system prompt/persona on the server. Treat the browser-supplied context as untrusted input. Keep all character data fictional and restrict responses to the SISU simulation.
+Endpoint contract:
+- Request: POST JSON `{ character, message, context }`
+- Response: JSON `{ reply }`
+- `context` contains the campaign snapshot and the current staff persona.
+- The server must validate the character identifier, authenticate/rate-limit callers, enforce input/output limits, and construct the authoritative persona/system instructions server-side. Treat all client-provided context as untrusted.
+- Store any model API key only as a server-side secret. Never place a provider key in `chat-config.js`, `app.js`, GitHub Pages or any browser-delivered file.
+- Do not expose private source identities or real personal data in the simulated campaign context.
 
-## Deployment
-Upload the contents of this folder to the root of the SISU GitHub repository, replacing matching files. Preserve `.github`, `data` and `assets`. Hard-refresh after deployment.
+## Install
+Upload the contents of this ZIP to the root of your SISU repository, replacing matching files. Preserve `.github`, `data` and `assets`. Hard-refresh after deployment.
 
-## Persistence and limitations
-Chat history is stored in browser localStorage and remains on that browser/device. It is not synchronized across devices. The chat is fictional simulation dialogue, not real secure messaging or real intelligence reporting.
+## Current persistence limits
+- Situations and chat histories are saved locally in the browser.
+- Campaign memory passed to the chat endpoint is assembled from local case/report data and the local decision log.
+- This is not yet a shared multi-device database. A backend is still required for synchronized records, accounts and cross-device chat continuity.
+- The application is a fictional simulation and not a secure intelligence communications system.

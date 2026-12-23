@@ -431,6 +431,11 @@ function localCharacterReply(p,msg){
  }else{
   answer=p.id==='AK'?'I understand the question. My initial view is that we should be precise about what is established, what remains uncertain and what decision is actually required. Can you narrow the issue slightly?':p.id==='ML'?'I can give you an assessment, but I need to know which part you want tested. Are you asking about the evidence, the competing explanations or the implications?':p.id==='SB'?'There may be a source or context dimension here. I would want to understand where the information came from and what the person could realistically know before drawing a conclusion.':'I can help think it through. At this stage, I would avoid treating an assumption as a fact. What specific issue should I focus on?';
  }
+ const campaignState=(()=>{try{return JSON.parse(localStorage.getItem('sisuPlayableCampaignV1'))||{}}catch{return {}}})();
+ const recent=(campaignState.log||[]).slice(-2);
+ if(recent.length && /decision|decided|earlier|last time|what have we done|our approach/.test(q)){
+  answer+=' Looking at the campaign decision log, the most recent recorded choice was: “'+recent[recent.length-1].choice+'” in '+recent[recent.length-1].title+'. Outcome recorded: '+recent[recent.length-1].outcome;
+ }
  return answer;
 }
 async function sendTeamMessage(text){
@@ -440,7 +445,17 @@ async function sendTeamMessage(text){
  let reply;
  if(CHAT_ENDPOINT){
   try{
-   const context={campaign:'SISU Finland · Joensuu Regional Intelligence Office',cases:cases.map(c=>({id:c.id,name:c.name,status:c.status,summary:c.summary})),sources:sources.map(s=>({id:s[0],access:s[1],status:s[2]})),recentReports:reports.map(r=>({id:r.id,title:r.title,summary:r.summary})),persona:{name:p.name,role:p.role,style:p.style},conversation:history.slice(-14)};
+   const situationMemory=(()=>{try{return JSON.parse(localStorage.getItem('sisuPlayableCampaignV1'))||{}}catch{return {}}})();
+   const campaignMemory={
+    currentCases:cases.map(c=>({id:c.id,name:c.name,status:c.status,summary:c.summary,centralQuestion:c.question})),
+    sourceRegister:sources.map(s=>({id:s[0],access:s[1],status:s[2],reliabilityNote:s[3]})),
+    incomingReports:reports.map(r=>({id:r.id,title:r.title,origin:r.origin,summary:r.summary,reviewed:r.reviewed})),
+    playerDecisions:(situationMemory.log||[]).slice(-25),
+    situationProgress:Object.entries(situationMemory.progress||{}).map(([id,x])=>({id,stage:x.stage,completed:!!x.done,decisions:x.history||[]})),
+    officePersonnel:chatPeople.map(x=>({name:x.name,role:x.role})),
+    campaignDate:'23 December 2026 · simulation baseline'
+   };
+   const context={campaign:'SISU Finland · Joensuu Regional Intelligence Office',campaignMemory,persona:{name:p.name,role:p.role,style:p.style},conversation:history.slice(-16)};
    const response=await fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({character:p.id,message:text,context})});
    if(!response.ok)throw Error('Chat service returned '+response.status);
    const data=await response.json();reply=data.reply||data.message||'I do not have a response yet.';
@@ -454,6 +469,12 @@ async function sendTeamMessage(text){
 }
 function initTeamChat(){
  drawRoster();drawChat();
+ const exportButton=$('#export-chat');
+ if(exportButton)exportButton.onclick=()=>{
+  const p=chatPeople.find(x=>x.id===chatCurrent),lines=messagesFor(p.id).map(m=>`${m.who==='user'?'Doyle':p.name} [${new Date(m.time).toLocaleString()}]: ${m.text}`);
+  const blob=new Blob([`${p.name} — SISU Team Chat\\n\\n`+lines.join('\\n\\n')],{type:'text/plain'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`SISU-chat-${p.id}.txt`;a.click();URL.revokeObjectURL(url);
+ };
  $('#team-chat-form').onsubmit=e=>{e.preventDefault();const input=$('#chat-input'),value=input.value.trim();if(!value)return;input.value='';sendTeamMessage(value)};
 }
 const originalView09=view;

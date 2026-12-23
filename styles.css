@@ -174,3 +174,10 @@ footer{border-top:1px solid #d5e0e6}
 .chat-foot{text-align:center;color:#81919a;font-size:9px;padding:0 10px 12px}
 .chat-typing{font-size:11px;color:#7b8c95;padding:0 17px 8px}
 @media(max-width:780px){.chat-layout{grid-template-columns:1fr}.chat-roster{padding:8px}.chat-roster #chat-roster{display:flex;overflow-x:auto;gap:5px}.chat-person{min-width:145px}.chat-main{min-height:520px}.chat-message{max-width:94%}}
+
+/* SISU 1.0 — shared campaign memory presentation */
+.chat-context{align-items:center;flex-wrap:wrap}
+.chat-context span{flex:1;min-width:180px}
+.chat-export{border:1px solid #cbd9df;background:#fff;color:#31566c;border-radius:5px;padding:6px 9px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.chat-export:hover{border-color:#c2a15a;background:#fffdf7}
+.chat-memory-note{font-size:10px;color:#758995;padding:8px 16px;border-bottom:1px solid #e6ecef;background:#fff}
