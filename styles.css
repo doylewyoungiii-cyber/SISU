@@ -222,3 +222,21 @@ footer{border-top:1px solid #d5e0e6}
 
 /* SISU 2.0.1 — aggregated public news desk */
 .news-desk{margin-top:16px}.news-desk .panelhead{align-items:flex-start;gap:16px}.news-desk .panelhead p{margin:5px 0 0}.news-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;margin:12px 0}.news-filters{display:flex;gap:6px;flex-wrap:wrap}.news-filter{border:1px solid var(--line);background:#fff;color:#526a7a;padding:7px 10px;border-radius:4px;font:700 10px inherit;cursor:pointer}.news-filter.active{background:#123b53;color:white;border-color:#123b53}.news-status{font-size:10px;color:#748694}.news-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.news-card{border:1px solid #e2e9ed;border-radius:6px;padding:13px 14px;background:#fbfcfd;min-width:0}.news-card-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}.news-source{font-size:9px;letter-spacing:.8px;text-transform:uppercase;font-weight:800;color:#55748a}.news-date{font-size:9px;color:#87949d}.news-card h4{margin:0 0 7px;font-size:13px;line-height:1.4}.news-card h4 a{color:#173f59;text-decoration:none}.news-card h4 a:hover{text-decoration:underline}.news-card p{margin:0;color:#627582;font-size:11px;line-height:1.55}.news-empty{grid-column:1/-1;padding:25px;text-align:center;color:#718493;background:#f5f8fa;border-radius:5px;font-size:12px}.news-tag{display:inline-block;background:#edf3f6;color:#45677d;border-radius:3px;padding:3px 6px;font-size:8px;font-weight:800;letter-spacing:.5px;margin-top:9px}.news-error{color:#8a5a32;background:#fbf6eb;border:1px solid #eee1c6;padding:11px;border-radius:5px;font-size:11px;grid-column:1/-1}.news-desk .primary{white-space:nowrap}@media(max-width:760px){.news-items{grid-template-columns:1fr}.news-desk .panelhead{flex-direction:column}.news-desk .primary{width:100%}}
+
+/* SISU 2.0.2 — directorate profiles and national live situations */
+.directorate-hint{font-size:13px;color:var(--muted);margin:4px 0 12px}
+.division-grid>button{font:inherit;text-align:left;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:3px;transition:border-color .15s,transform .15s}
+.division-grid>button:hover{border-color:var(--gold);transform:translateY(-2px)}
+.division-grid>button b{font-size:10px;color:var(--gold);margin-top:auto;padding-top:12px;letter-spacing:.04em}
+.directorate-detail{padding:20px;margin:18px 0;border-top:3px solid var(--gold)}
+.directorate-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.directorate-detail-head h2{margin:6px 0;font-size:24px;color:var(--text)}
+.directorate-detail-head p{max-width:760px;color:var(--muted);line-height:1.6;font-size:13px;margin:0}
+.directorate-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#f2f6f8;border-radius:7px;padding:11px 13px;margin:17px 0;color:#36576a;font-size:12px}
+.directorate-meta b{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#718493}
+.directorate-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.directorate-columns section{border:1px solid var(--line);border-radius:8px;padding:13px}
+.directorate-columns h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin:0 0 9px}
+.directorate-columns ul{margin:0;padding-left:18px}.directorate-columns li{font-size:12px;line-height:1.55;color:var(--text);padding:3px 0}
+.directorate-caveat{font-size:10px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:15px 0 0}
+@media(max-width:600px){.directorate-columns{grid-template-columns:1fr}.directorate-detail-head .review{width:100%}}
