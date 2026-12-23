@@ -3,5 +3,5 @@
 // that accepts POST { character, message, context } and returns { reply }.
 // SISU AI chat backend configuration.
 window.SISU_CHAT_CONFIG = {
-  endpoint: "https://sisu-team-chat.doyleyoungiii.workers.dev"
+  endpoint: "https://sisu-team-chat.doylewyoungiii.workers.dev/"
 };
