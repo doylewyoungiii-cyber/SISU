@@ -1,6 +1,6 @@
-# SISU 2.2 — Helsinki National Headquarters
+# SISU 2.4 — Situation Assessments & Visual Refresh
 
-SISU 2.2 expands the fictional Finnish Intelligence campaign from a regional office simulator into a national intelligence service simulation based in Helsinki.
+SISU 2.4 builds on the national headquarters release and expands the fictional Finnish Intelligence campaign from a regional office simulator into a national intelligence service simulation based in Helsinki.
 
 ## What's new
 - National Headquarters identity and Helsinki setting.
@@ -11,7 +11,7 @@ SISU 2.2 expands the fictional Finnish Intelligence campaign from a regional off
 - Existing Team Chat, Director's Desk, reports, source register, situations and direct-message functions retained.
 
 ## Important status note
-This is the **SISU 2.2 interface and campaign-content upgrade**, not the completed autonomous backend. The daily cycle is not yet running independently while the dashboard is closed. Live headline ingestion, server-side campaign state, scheduled AI-authored developments and push notifications still require Cloudflare backend deployment and database configuration. The dashboard does not fabricate current headlines or claim that live feeds are connected.
+This is the **SISU 2.4 interface and campaign-content upgrade**, not the completed autonomous backend. The daily cycle is not yet running independently while the dashboard is closed. Live headline ingestion, server-side campaign state, scheduled AI-authored developments and push notifications still require Cloudflare backend deployment and database configuration. The dashboard does not fabricate current headlines or claim that live feeds are connected.
 
 ## Fictional organization
 SISU is a fictional comprehensive national intelligence service for entertainment and simulation. It has eight directorates: Strategic Intelligence, Counterintelligence, Domestic Security, Foreign Intelligence, Economic Security, Cyber Intelligence, Regional Intelligence, and Analysis & Assessments. Real Finnish institutions such as SUPO, the Finnish Defence Forces, the Ministry for Foreign Affairs and police remain separate institutions and possible external counterparts, not subordinate SISU divisions.
@@ -53,4 +53,4 @@ SISU is a fictional training and entertainment simulation, not a real intelligen
 - This is a public-news reader, not a classified feed or a verified intelligence assessment.
 
 
-Build label: SISU 2.2 — Executive Assessment. This release includes the partially concealed qualitative Director performance assessment panel and directorate assessment request log.
+Build label: SISU 2.4 — Situation Assessments & Visual Refresh. This release includes the partially concealed qualitative Director performance assessment panel and directorate assessment request log.
