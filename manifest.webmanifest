@@ -1,10 +1,11 @@
 {
-  "name": "SISU \u2014 Finnish Intelligence Simulation",
+  "name": "SISU \u2014 Finnish National Intelligence Headquarters",
   "short_name": "SISU",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#071b2b",
   "theme_color": "#071b2b",
+  "description": "Fictional national intelligence simulation",
   "icons": [
     {
       "src": "assets/sisu-mark.svg",

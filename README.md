@@ -1,32 +1,53 @@
-# SISU 1.0 — Campaign Memory
+# SISU 2.0 — Helsinki National Headquarters
 
-## What changed
-- Team Chat now passes a structured campaign-memory snapshot to the configured AI endpoint.
-- The snapshot includes active case briefs, source register, incoming reports, recent player decisions, situation progress and personnel roles.
-- Each staff member receives their own persona/role instructions and their own conversation history.
-- Individual staff conversations remain separate; campaign decisions are shared context.
-- Chat conversations can be exported as text files from the chat screen.
-- Local chat and situation history remain saved in browser localStorage.
+SISU 2.0 expands the fictional Finnish Intelligence campaign from a regional office simulator into a national intelligence service simulation based in Helsinki.
 
-## Important: AI connection status
-This package does not include an AI model or API credential. With no endpoint configured, the interface uses the local character-response simulator. It is suitable for checking navigation, layout and role-specific interactions, but replies are scripted and are not genuinely generative.
+## What's new
+- National Headquarters identity and Helsinki setting.
+- World Watch, Daily Briefing and National Directorates sections.
+- Eight fictional national-security case files spanning counterintelligence, terrorism-related threat assessment, infrastructure resilience, organized crime, foreign influence, cyber incidents and economic security.
+- Clear separation between real-world public reporting and fictional parallel-world intelligence developments.
+- External links to public news and official information sources.
+- Existing Team Chat, Director's Desk, reports, source register, situations and direct-message functions retained.
 
-To enable generative team members, deploy a secure server-side endpoint and set its URL in `chat-config.js`:
-`window.SISU_CHAT_CONFIG = { endpoint: "https://YOUR-SERVERLESS-ENDPOINT/chat" };`
+## Important status note
+This is the **SISU 2.0 interface and campaign-content upgrade**, not the completed autonomous backend. The daily cycle is not yet running independently while the dashboard is closed. Live headline ingestion, server-side campaign state, scheduled AI-authored developments and push notifications still require Cloudflare backend deployment and database configuration. The dashboard does not fabricate current headlines or claim that live feeds are connected.
 
-Endpoint contract:
-- Request: POST JSON `{ character, message, context }`
-- Response: JSON `{ reply }`
-- `context` contains the campaign snapshot and the current staff persona.
-- The server must validate the character identifier, authenticate/rate-limit callers, enforce input/output limits, and construct the authoritative persona/system instructions server-side. Treat all client-provided context as untrusted.
-- Store any model API key only as a server-side secret. Never place a provider key in `chat-config.js`, `app.js`, GitHub Pages or any browser-delivered file.
-- Do not expose private source identities or real personal data in the simulated campaign context.
+## Fictional organization
+SISU is a fictional comprehensive national intelligence service for entertainment and simulation. It has eight directorates: Strategic Intelligence, Counterintelligence, Domestic Security, Foreign Intelligence, Economic Security, Cyber Intelligence, Regional Intelligence, and Analysis & Assessments. Real Finnish institutions such as SUPO, the Finnish Defence Forces, the Ministry for Foreign Affairs and police remain separate institutions and possible external counterparts, not subordinate SISU divisions.
+
+## Case portfolio
+- FI-001-C — Black Sea Meridian Group (active)
+- FI-002 — Preliminary Counterintelligence Lead (preliminary)
+- FI-003 — Northern Network (active; fictional domestic-security / extremism assessment)
+- FI-004 — Silent Winter (active; fictional infrastructure resilience investigation)
+- FI-005 — The Eastern Corridor (developing; organized crime)
+- FI-006 — The Civic Platform (developing; foreign influence)
+- FI-007 — Municipal Breach (monitoring; cyber incident)
+- FI-008 — Northern Ledger (developing; economic security)
+
+All case scenarios are fictional. Terrorism-related content focuses on threat assessment, prevention, evidence and institutional coordination, not operational attack guidance. Identity or lawful political/religious expression alone is never treated as evidence of a threat.
 
 ## Install
-Upload the contents of this ZIP to the root of your SISU repository, replacing matching files. Preserve `.github`, `data` and `assets`. Hard-refresh after deployment.
+1. Download and extract the ZIP.
+2. Upload the contents of `SISU-main` to the root of the existing GitHub repository, replacing matching files.
+3. Preserve the repository's `.github` directory and any existing deployment settings.
+4. Commit the changes and hard-refresh the live site.
 
-## Current persistence limits
-- Situations and chat histories are saved locally in the browser.
-- Campaign memory passed to the chat endpoint is assembled from local case/report data and the local decision log.
-- This is not yet a shared multi-device database. A backend is still required for synchronized records, accounts and cross-device chat continuity.
-- The application is a fictional simulation and not a secure intelligence communications system.
+Keep `chat-config.js` and your existing Cloudflare team-chat endpoint unchanged.
+
+## Next backend stage
+The next deployment should provision persistent campaign storage (Cloudflare D1), a scheduled Worker, public-news ingestion with source attribution, AI-assisted fictional event generation, server-side event validation, and web-push subscription handling. Never put provider secrets or privileged database credentials in browser files.
+
+SISU is a fictional training and entertainment simulation, not a real intelligence system or secure communications platform.
+
+
+## SISU 2.0.1 — World News Desk
+
+- Adds a multi-source public RSS headline reader to World Watch.
+- Initial feeds: Yle News English, BBC World, BBC Europe, Reuters via Google News, and Associated Press via Google News.
+- Uses RSS2JSON as a browser-side RSS-to-JSON bridge; this is a third-party service and may be rate-limited or temporarily unavailable.
+- Headlines link to original publishers. Only RSS title/excerpt metadata is displayed; no full articles are republished.
+- Includes region filters, refresh control, deduplication, publication timestamps and a local  cache.
+- If aggregation fails, the dashboard reports the failure and retains the external publisher links. It does not fabricate fallback headlines.
+- This is a public-news reader, not a classified feed or a verified intelligence assessment.

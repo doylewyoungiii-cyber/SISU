@@ -2,5 +2,7 @@
   "day": 1,
   "date": "23 DEC 2026",
   "updated_utc": "not yet initialized",
-  "events": []
+  "campaign": "SISU Finland \u00b7 Helsinki National Headquarters",
+  "events": [],
+  "notes": "National scope enabled. Real-world news and fictional simulation events must be stored separately."
 }
