@@ -9,8 +9,8 @@
  <div class="brand"><div class="crest"><span></span><i></i></div><div><strong>SISU</strong><small>FINNISH INTELLIGENCE SIMULATION</small></div></div>
  <div class="campaign"><span class="flag"><i></i></span><div><b>SUOMI · FINLAND</b><small>Independent national campaign · 2026</small></div><span class="pulse"></span></div>
  <div class="side-label">JOENSUU REGIONAL OFFICE · EASTERN FINLAND</div>
- <nav><button class="nav active" data-view="overview">◫ &nbsp; Situation room</button><button class="nav" data-view="situations">◉ &nbsp; Live situations <em id="nav-situations">03</em></button><button class="nav" data-view="reports">▤ &nbsp; Incoming reporting <em id="nav-reports">03</em></button><button class="nav" data-view="cases">◈ &nbsp; Investigations <em>02</em></button><button class="nav" data-view="people">♙ &nbsp; Personnel <em>08</em></button><button class="nav" data-view="sources">◎ &nbsp; Source register <em>04</em></button></nav>
- <div class="side-bottom"><div class="secure"><span>◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional case data only</small></div></div><div class="build">SISU · PLAYABLE CAMPAIGN 0.8</div></div>
+ <nav><button class="nav active" data-view="overview">◫ &nbsp; Situation room</button><button class="nav" data-view="teamchat">◉ &nbsp; Team chat <em>LIVE</em></button><button class="nav" data-view="situations">◉ &nbsp; Live situations <em id="nav-situations">03</em></button><button class="nav" data-view="reports">▤ &nbsp; Incoming reporting <em id="nav-reports">03</em></button><button class="nav" data-view="cases">◈ &nbsp; Investigations <em>02</em></button><button class="nav" data-view="people">♙ &nbsp; Personnel <em>08</em></button><button class="nav" data-view="sources">◎ &nbsp; Source register <em>04</em></button></nav>
+ <div class="side-bottom"><div class="secure"><span>◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional case data only</small></div></div><div class="build">SISU · TEAM COMMUNICATIONS 0.9</div></div>
 </aside>
 <main>
 <header><div class="crumb">CAMPAIGNS <b>/</b> FINLAND <b>/</b> JOENSUU</div><div class="topright"><span id="localclock">--:--</span><span class="user">DY</span></div></header>
@@ -49,6 +49,20 @@
   <div class="engine-actions"><button class="review" id="refresh-state">Refresh campaign state</button><span id="state-status">Waiting for campaign-state file.</span></div>
  </div>
 </section>
+
+<section id="teamchat" class="view hidden">
+ <div class="sectionhead"><div><small>OFFICE COMMUNICATIONS · JOENSUU</small><h2>Team chat</h2><p>Speak with office personnel, ask for assessments and challenge their reasoning. Each person has a distinct role and point of view.</p></div><span class="pill green">SESSION ACTIVE</span></div>
+ <div class="chat-layout">
+  <aside class="chat-roster panel"><div class="panelhead"><div><small>PERSONNEL DIRECTORY</small><h3>Office channels</h3></div></div><div id="chat-roster"></div></aside>
+  <article class="chat-main panel">
+   <div class="chat-person-head" id="chat-person-head"><div class="chat-avatar">AK</div><div><b>Aino Korhonen</b><small>Regional Director · Joensuu</small></div><span class="pill green">AVAILABLE</span></div>
+   <div class="chat-context"><b>CAMPAIGN CONTEXT</b><span>Team members respond within their role and established campaign knowledge. Doyle's decisions remain yours.</span></div>
+   <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+   <form id="team-chat-form" class="chat-compose"><textarea id="chat-input" rows="2" placeholder="Ask a question or request an assessment…" required></textarea><button type="submit">Send <span>➤</span></button></form>
+   <div class="chat-foot">Simulation communications · fictional personnel · not a real secure messaging service</div>
+  </article>
+ </div>
+</section>
 <section id="situations" class="view hidden">
  <div class="sectionhead"><div><small>INTERACTIVE CAMPAIGN · PLAYER-DRIVEN</small><h2>Live situations</h2><p>Choose a situation, make decisions, and see the office respond. You control Doyle; the simulation controls everyone else.</p></div><span class="pill green">PLAYABLE</span></div>
  <div class="play-intro panel"><div><small>YOUR SESSION · FLEXIBLE PACE</small><h3>How much time do you have?</h3><p>Situations save as you go. You can pause at any decision and return later.</p></div><div class="pace-switch"><button class="pace active" data-pace="brief">Quick session · 5–10 min</button><button class="pace" data-pace="deep">Full session · 20–30 min</button></div><p id="pace-description">A concise briefing, one or two decisions, and an immediate office update.</p></div>
@@ -62,5 +76,5 @@
 <section id="sources" class="view hidden"><div class="sectionhead"><div><small>HUMAN INTELLIGENCE</small><h2>Source register</h2><p>Independent sources. Reliability and access are assessed separately.</p></div><span class="pill blue">04 SOURCES</span></div><div class="panel tablewrap"><table><thead><tr><th>DESIGNATION</th><th>ACCESS AREA</th><th>STATUS</th><th>ASSESSMENT</th></tr></thead><tbody id="sourcerows"></tbody></table></div></section>
 <footer><b>SISU</b> · FINLAND CAMPAIGN <span>FICTIONAL TRAINING & ENTERTAINMENT SIMULATION</span></footer>
 </main></div>
-<div class="modal hidden" id="modal"><div class="modalbox"><button id="close">×</button><div id="modalbody"></div></div></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="backend-config.js"></script><script src="app.js"></script>
+<div class="modal hidden" id="modal"><div class="modalbox"><button id="close">×</button><div id="modalbody"></div></div></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="backend-config.js"></script><script src="chat-config.js"></script><script src="app.js"></script>
 </body></html>

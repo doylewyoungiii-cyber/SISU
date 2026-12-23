@@ -54,7 +54,7 @@ $('#reportlist').innerHTML=reports.map(r=>`<article class="reportcard ${r.review
 $('#caselist').innerHTML=cases.map(c=>`<article class="casecard"><span class="pill ${c.tone==='red'?'amber':'blue'}">${c.status}</span><div class="meta">${c.id}</div><h3>${c.name}</h3><p>${c.summary}</p><div class="question"><div class="meta">CENTRAL QUESTION</div><p>${c.question}</p></div><button class="link" data-case="${c.id}">Open case record →</button></article>`).join('');
 $('#peoplelist').innerHTML=people.map(p=>`<article class="person"><div class="initial">${p[0]}</div><div><b>${p[1]}</b><small>${p[2]}<br>${p[3]}</small></div></article>`).join('');
 $('#sourcerows').innerHTML=sources.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td><span class="tag ${s[2]==='Established'?'green':s[2]==='Developing'?'amber':'blue'}">${s[2].toUpperCase()}</span></td><td>${s[3]}</td></tr>`).join('')}
-function view(v){active=v;document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$('#'+v).classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('#viewtitle').textContent=({overview:'Situation room',reports:'Reporting inbox',cases:'Investigations',people:'Personnel',sources:'Source register',situations:'Live situations'})[v]}
+function view(v){active=v;document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$('#'+v).classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('#viewtitle').textContent=({overview:'Situation room',reports:'Reporting inbox',cases:'Investigations',people:'Personnel',sources:'Source register',situations:'Live situations',teamchat:'Team chat'})[v]}
 function caseModal(id){const c=cases.find(x=>x.id===id);$('#modalbody').innerHTML=`<div class="eyebrow">FICTIONAL CASE RECORD · ${c.id}</div><h2>${c.name}</h2><p>${c.summary}</p><h3>Central question</h3><p>${c.question}</p><h3>Competing hypotheses</h3><ol>${c.hypotheses.map(x=>`<li>${x}</li>`).join('')}</ol><p>These are working hypotheses, not findings. No conclusion should be reached without corroborated reporting and appropriate authorization.</p>`;$('#modal').classList.remove('hidden')}
 document.addEventListener('click',e=>{const n=e.target.closest('[data-view]');if(n)view(n.dataset.view);const c=e.target.closest('[data-case]');if(c)caseModal(c.dataset.case);const r=e.target.closest('[data-review]');if(r){const d=saved();if(!d.includes(r.dataset.review))d.push(r.dataset.review);localStorage.setItem('sisuReviewedV2',JSON.stringify(d));render()}});
 $('#close').onclick=()=>$('#modal').classList.add('hidden');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.add('hidden')};
@@ -381,3 +381,80 @@ document.querySelectorAll('[data-pace]').forEach(b=>b.addEventListener('click',(
 const oldView=view;
 view=function(v){oldView(v);if(v==='situations')renderSituations();if(v==='overview'&&sisuMap)setTimeout(()=>sisuMap.invalidateSize(),150)};
 renderSituations();
+
+
+// SISU 0.9 — character-based office communications.
+const CHAT_ENDPOINT=(window.SISU_CHAT_CONFIG&&window.SISU_CHAT_CONFIG.endpoint)||'';
+const chatPeople=[
+{id:'AK',name:'Aino Korhonen',role:'Regional Director',style:'Direct, politically astute, measured. Focuses on priorities, institutional authority, proportionality and consequences.',intro:'Doyle. What do you need from me? I have the regional picture in front of me.'},
+{id:'ML',name:'Mikael Laine',role:'Senior Analyst · Russia & Strategic Analysis',style:'Analytical, precise, skeptical of weak evidence. Separates fact, source reporting, judgment and speculation.',intro:'Hello, Doyle. I can walk through the evidence, confidence levels or competing hypotheses.'},
+{id:'SB',name:'Sofia Berg',role:'HUMINT & Foreign Liaison',style:'Thoughtful, perceptive and careful about source motivations, access, reliability and reporting history.',intro:'Hi Doyle. Are we discussing a source report, liaison issue or something else?'},
+{id:'AN',name:'Antti Nieminen',role:'Security & Counterintelligence Specialist',style:'Practical, security-minded, proportionate. Distinguishes anomalies from evidence and emphasizes authorized processes.',intro:'I’m here. Tell me what you want assessed and I’ll separate what we know from what we suspect.'},
+{id:'LK',name:'Leena Kallio',role:'Senior Field Officer · Joensuu',style:'Experienced, observant, grounded. Reports field impressions with clear caveats and avoids overstating what she has personally observed.',intro:'Doyle. I’m available. What would you like my assessment on?'},
+{id:'JM',name:'Jari Mäkinen',role:'Field Officer · Joensuu',style:'Practical, candid, sometimes impatient with abstract analysis. Knows local context but admits knowledge limits.',intro:'Hi. What’s the question? I’ll tell you what I can and what I can’t confirm.'},
+{id:'ER',name:'Emilia Rantanen',role:'Junior Field Officer · Kuopio',style:'Conscientious, curious, careful to distinguish direct observation from interpretation. Sometimes asks for clarification.',intro:'Hello Doyle. I’m following the regional picture from Kuopio. What do you need?'}
+];
+let chatCurrent='AK',chatHistory=loadChat();
+function loadChat(){try{return JSON.parse(localStorage.getItem('sisuTeamChat09'))||{}}catch{return {}}}
+function saveChat(){localStorage.setItem('sisuTeamChat09',JSON.stringify(chatHistory))}
+function messagesFor(id){if(!chatHistory[id])chatHistory[id]=[{who:'team',text:chatPeople.find(p=>p.id===id).intro,time:new Date().toISOString()}];return chatHistory[id]}
+function drawRoster(){
+ const host=$('#chat-roster');if(!host)return;
+ host.innerHTML=chatPeople.map(p=>`<button class="chat-person ${p.id===chatCurrent?'active':''}" data-chat-person="${p.id}"><span class="chat-avatar">${p.id}</span><span><b>${p.name}</b><small>${p.role}</small></span></button>`).join('');
+ host.querySelectorAll('[data-chat-person]').forEach(b=>b.onclick=()=>{chatCurrent=b.dataset.chatPerson;drawRoster();drawChat()});
+}
+function drawChat(){
+ const p=chatPeople.find(x=>x.id===chatCurrent);$('#chat-person-head').innerHTML=`<div class="chat-avatar">${p.id}</div><div><b>${p.name}</b><small>${p.role}</small></div><span class="pill green">AVAILABLE</span>`;
+ const host=$('#chat-messages');host.innerHTML=messagesFor(p.id).map(m=>`<div class="chat-message ${m.who==='user'?'user':m.who==='system'?'system':''}"><span class="msg-meta">${m.who==='user'?'Doyle':m.who==='system'?'SISU':' '+p.name} · ${new Date(m.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span>${escapeChat(m.text)}</div>`).join('');
+ host.scrollTop=host.scrollHeight;
+}
+function escapeChat(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function localCharacterReply(p,msg){
+ const q=msg.toLowerCase(), case1=cases[0],case2=cases[1];
+ let answer='';
+ if(/northbridge|black sea|meridian|fi-001|corporate|investment/.test(q)){
+  if(p.id==='ML')answer='On FI-001-C, I would keep three hypotheses open: ordinary commercial expansion, politically connected commercial activity, and a politically directed project. The corporate filing is authentic, but the identity match is not conclusive. We should not convert a lead into a finding. My current judgment is that the available material supports further verification, not attribution.';
+  else if(p.id==='AK')answer='I want a clear evidentiary threshold before we widen the work. The central question remains whether this is ordinary commercial activity, politically connected business, or a directed project. Do not let an interesting corporate link become the conclusion.';
+  else answer='I would treat the Northbridge connection as an analytical lead. We need to distinguish what the records establish from what reporting suggests. I would be cautious about assigning political direction without corroboration.';
+ }else if(/fi-002|contractor|employee|russian business|contact|relationship/.test(q)){
+  if(p.id==='AN')answer='FI-002 remains a preliminary counterintelligence lead. An undeclared relationship can create a security concern, but it does not establish espionage or disclosure. I would keep the assessment proportionate and document what is actually known before recommending any wider step.';
+  else if(p.id==='AK')answer='I am not prepared to treat the employee as an agent on the facts we have. We have an undeclared relationship and unanswered questions. We need a defensible assessment, not a conclusion driven by background or association.';
+  else answer='The key distinction is between the existence of a relationship, its commercial or personal nature, and any evidence of protected information being disclosed. Those are separate questions. I would not collapse them into one.';
+ }else if(/source|fi-17|fi-09|fi-22|fi-31|reliab|asset/.test(q)){
+  answer=p.id==='SB'?'I would assess access, motivation, reliability and reporting history separately. A source can have genuine access and still be mistaken or self-interested. FI-17 is established, but that does not make every individual report accurate. What exactly are we evaluating?':'I would avoid treating source status as a blanket reliability rating. We need to look at the specific report, the source’s access to the information, corroboration and any reason they might misinterpret or shape what they report.';
+ }else if(/ukraine|russia|military|moscow|front/.test(q)){
+  answer=p.id==='ML'?'I would separate confirmed developments on the ground, official statements, independent reporting and our analytical judgment. A single report rarely changes the strategic picture by itself. Tell me whether you want the military, political or European security implications.':'We should distinguish the wider strategic picture from what it means for Finland and eastern Finland. I would not infer a direct regional threat from a development in Ukraine without a credible link.';
+ }else if(/what do we know|status|update|situation|brief/.test(q)){
+  answer='The office is carrying two active investigations: FI-001-C, the Black Sea Meridian Group assessment, and FI-002, the preliminary contractor counterintelligence lead. We also have regional security monitoring and four human sources at different stages of assessment. I would keep confirmed facts, reporting and judgments separate. Which file should we examine?';
+ }else if(/recommend|what should|next step|advice|think we/.test(q)){
+  answer=p.id==='AK'?'My recommendation is to define the question first, then identify what evidence would answer it. I do not want activity for its own sake. Keep the scope proportionate and tell me what decision you need to make.':p.id==='ML'?'I would identify the strongest and weakest parts of the current assessment, then test the main alternative explanation. The next step should reduce a specific uncertainty, not simply produce more reporting.':p.id==='SB'?'I would first ask what this information actually gives us: access, context, or merely another version of something already known. The source’s motivation and track record matter.':'I would keep the next step narrow, documented and within the office’s authority. We should be able to explain why it is necessary and what result would change our assessment.';
+ }else{
+  answer=p.id==='AK'?'I understand the question. My initial view is that we should be precise about what is established, what remains uncertain and what decision is actually required. Can you narrow the issue slightly?':p.id==='ML'?'I can give you an assessment, but I need to know which part you want tested. Are you asking about the evidence, the competing explanations or the implications?':p.id==='SB'?'There may be a source or context dimension here. I would want to understand where the information came from and what the person could realistically know before drawing a conclusion.':'I can help think it through. At this stage, I would avoid treating an assumption as a fact. What specific issue should I focus on?';
+ }
+ return answer;
+}
+async function sendTeamMessage(text){
+ const p=chatPeople.find(x=>x.id===chatCurrent),history=messagesFor(p.id);
+ history.push({who:'user',text,time:new Date().toISOString()});saveChat();drawChat();
+ const host=$('#chat-messages'),typing=document.createElement('div');typing.className='chat-typing';typing.textContent=p.name+' is responding…';host.appendChild(typing);host.scrollTop=host.scrollHeight;
+ let reply;
+ if(CHAT_ENDPOINT){
+  try{
+   const context={campaign:'SISU Finland · Joensuu Regional Intelligence Office',cases:cases.map(c=>({id:c.id,name:c.name,status:c.status,summary:c.summary})),sources:sources.map(s=>({id:s[0],access:s[1],status:s[2]})),recentReports:reports.map(r=>({id:r.id,title:r.title,summary:r.summary})),persona:{name:p.name,role:p.role,style:p.style},conversation:history.slice(-14)};
+   const response=await fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({character:p.id,message:text,context})});
+   if(!response.ok)throw Error('Chat service returned '+response.status);
+   const data=await response.json();reply=data.reply||data.message||'I do not have a response yet.';
+  }catch(err){reply='I cannot reach the team AI service right now. The conversation is saved locally. Please try again later.';}
+ }else{
+  await new Promise(r=>setTimeout(r,450));
+  reply=localCharacterReply(p,text);
+  history.push({who:'system',text:'Local simulation reply · Connect a secure AI endpoint for fully generative, context-aware conversations.',time:new Date().toISOString()});
+ }
+ history.push({who:'team',text:reply,time:new Date().toISOString()});saveChat();drawChat();
+}
+function initTeamChat(){
+ drawRoster();drawChat();
+ $('#team-chat-form').onsubmit=e=>{e.preventDefault();const input=$('#chat-input'),value=input.value.trim();if(!value)return;input.value='';sendTeamMessage(value)};
+}
+const originalView09=view;
+view=function(v){originalView09(v);if(v==='teamchat')initTeamChat()};

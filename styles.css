@@ -148,3 +148,29 @@ footer{border-top:1px solid #d5e0e6}
 .decision-log{display:grid;gap:8px}.log-row{padding:10px 12px;background:#f6f8f9;border-radius:6px;font-size:12px;color:#506674}.log-row b{color:#1d4055}
 @media(max-width:850px){.situation-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.situation-grid,.choice-list,.situation-facts{grid-template-columns:1fr}.play-intro{align-items:flex-start}}
+
+/* SISU 0.9 — team chat */
+.chat-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:stretch}
+.chat-roster{padding:12px}.chat-roster .panelhead{padding:4px 4px 10px}
+.chat-person{display:flex;gap:10px;align-items:center;width:100%;padding:10px 8px;border:0;border-radius:7px;background:transparent;text-align:left;cursor:pointer;color:#24485c}
+.chat-person.active{background:#e8f0f4;box-shadow:inset 3px 0 #c5a65c}
+.chat-avatar{width:37px;height:37px;flex:0 0 37px;border-radius:50%;display:grid;place-items:center;background:#123b54;color:#fff;font-weight:800;font-size:12px}
+.chat-person b{display:block;font-size:12px}.chat-person small{display:block;color:#758995;font-size:10px;margin-top:3px}
+.chat-main{display:flex;flex-direction:column;min-height:590px;padding:0;overflow:hidden}
+.chat-person-head{display:flex;align-items:center;gap:11px;padding:15px 17px;border-bottom:1px solid #e0e8ec}
+.chat-person-head .chat-avatar{width:43px;height:43px;flex-basis:43px}
+.chat-person-head b{display:block;color:#19394c}.chat-person-head small{display:block;color:#758995;margin-top:3px;font-size:11px}
+.chat-person-head .pill{margin-left:auto}
+.chat-context{display:flex;gap:12px;align-items:center;padding:10px 16px;background:#f2f6f8;font-size:11px;color:#627987}
+.chat-context b{font-size:9px;letter-spacing:1px;color:#31566c;white-space:nowrap}
+.chat-messages{padding:17px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:340px;max-height:520px;overflow:auto;background:#fbfcfd}
+.chat-message{max-width:82%;padding:11px 13px;border-radius:9px;background:#edf2f5;color:#304e60;font-size:13px;line-height:1.55;align-self:flex-start;white-space:pre-wrap}
+.chat-message.user{align-self:flex-end;background:#123b54;color:#fff}
+.chat-message .msg-meta{display:block;font-size:9px;letter-spacing:.6px;text-transform:uppercase;opacity:.7;margin-bottom:5px;font-weight:800}
+.chat-message.system{align-self:center;max-width:95%;background:#f7f4e9;color:#7c6736;font-size:11px}
+.chat-compose{display:flex;gap:9px;padding:13px;border-top:1px solid #e0e8ec}
+.chat-compose textarea{flex:1;resize:vertical;min-height:48px;max-height:120px;border:1px solid #ccd9df;border-radius:7px;padding:10px;font:inherit;font-size:13px;color:#19394c}
+.chat-compose button{border:0;border-radius:7px;background:#123b54;color:#fff;padding:0 17px;font-weight:800;cursor:pointer}
+.chat-foot{text-align:center;color:#81919a;font-size:9px;padding:0 10px 12px}
+.chat-typing{font-size:11px;color:#7b8c95;padding:0 17px 8px}
+@media(max-width:780px){.chat-layout{grid-template-columns:1fr}.chat-roster{padding:8px}.chat-roster #chat-roster{display:flex;overflow-x:auto;gap:5px}.chat-person{min-width:145px}.chat-main{min-height:520px}.chat-message{max-width:94%}}
