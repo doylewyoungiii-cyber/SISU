@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b2b"><title>SISU | Finnish Intelligence Simulation</title><link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b2b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/sisu-mark.svg"><title>SISU | Finnish Intelligence Simulation</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><div class="crest"><span></span></div><div><strong>SISU</strong><small>FINNISH INTELLIGENCE SIMULATION</small></div></div>
- <div class="campaign"><span class="flag"><i></i></span><div><b>FINLAND</b><small>National campaign · 2026</small></div><span class="pulse"></span></div>
- <div class="side-label">JOENSUU REGIONAL OFFICE</div>
+ <div class="brand"><div class="crest"><span></span><i></i></div><div><strong>SISU</strong><small>FINNISH INTELLIGENCE SIMULATION</small></div></div>
+ <div class="campaign"><span class="flag"><i></i></span><div><b>SUOMI · FINLAND</b><small>Independent national campaign · 2026</small></div><span class="pulse"></span></div>
+ <div class="side-label">JOENSUU REGIONAL OFFICE · EASTERN FINLAND</div>
  <nav><button class="nav active" data-view="overview">◫ &nbsp; Situation room</button><button class="nav" data-view="reports">▤ &nbsp; Incoming reporting <em id="nav-reports">03</em></button><button class="nav" data-view="cases">◈ &nbsp; Investigations <em>02</em></button><button class="nav" data-view="people">♙ &nbsp; Personnel <em>08</em></button><button class="nav" data-view="sources">◎ &nbsp; Source register <em>04</em></button></nav>
- <div class="side-bottom"><div class="secure"><span>◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional case data only</small></div></div><div class="build">SISU · AUTONOMOUS OPERATIONS 0.3</div></div>
+ <div class="side-bottom"><div class="secure"><span>◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional case data only</small></div></div><div class="build">SISU · NATIONAL OPERATIONS 0.4</div></div>
 </aside>
 <main>
 <header><div class="crumb">CAMPAIGNS <b>/</b> FINLAND <b>/</b> JOENSUU</div><div class="topright"><span id="localclock">--:--</span><span class="user">DY</span></div></header>
 <section class="heading"><div><div class="eyebrow">TILANNEKUVA · REGIONAL INTELLIGENCE PICTURE</div><h1 id="viewtitle">Situation room</h1><p>Joensuu Regional Intelligence Office <span>·</span> Wednesday, 23 December 2026</p></div><div class="office-state"><span class="pulse"></span><div><small>OFFICE STATUS</small><b>OPERATIONAL</b></div></div></section>
 <section id="overview" class="view">
- <div class="masthead"><div class="mast-copy"><div class="eyebrow pale">SUOMI · FINLAND</div><h2>Understand.<br>Assess. Protect.</h2><p>Security through clarity, judgment and resilience.</p><div class="mast-meta"><span>◷ SIMULATED DAY 001</span><span>JOENSUU · EASTERN FINLAND</span></div></div><div class="landscape"><div class="crossflag"><span></span><i></i></div><div class="sun"></div><div class="ridge r1"></div><div class="ridge r2"></div><div class="water"></div><div class="tree t1"></div><div class="tree t2"></div><div class="tree t3"></div><label>62°36′N &nbsp; 29°45′E</label></div></div>
+ <div class="masthead"><div class="mast-copy"><div class="eyebrow pale">ITSENÄINEN SUOMI · INDEPENDENT FINLAND</div><h2>Vapaa.<br>Vahva. Valpas.</h2><p>Free. Strong. Vigilant. Protecting Finland through clarity, judgment and resilience.</p><div class="mast-meta"><span>◷ NATIONAL SERVICE · SIMULATED DAY 001</span><span>JOENSUU · POHJOIS-KARJALA</span></div></div><div class="landscape"><div class="crossflag"><span></span><i></i></div><div class="sun"></div><div class="ridge r1"></div><div class="ridge r2"></div><div class="water"></div><div class="tree t1"></div><div class="tree t2"></div><div class="tree t3"></div><label>62°36′N &nbsp; 29°45′E</label></div></div>
  <div class="stats"><article><small>ACTIVE INVESTIGATIONS</small><b>02</b><span>1 preliminary lead</span></article><article><small>HUMAN SOURCES</small><b>04</b><span>4 access areas</span></article><article><small>OFFICE PERSONNEL</small><b>08</b><span>Joensuu & Kuopio</span></article><article><small>AWAITING REVIEW</small><b id="open-count">03</b><span>Incoming reports</span></article></div>
  <div class="grid-main">
   <article class="panel"><div class="panelhead"><div><small>DIRECTOR'S DESK</small><h3>Pending attention</h3></div><span class="pill amber">AWAITING DOYLE</span></div><div class="decision"><div class="decision-icon">!</div><div><b>FI-002 · Preliminary counterintelligence lead</b><p>Aino Korhonen requests your view on the proposed scope of the preliminary assessment. No espionage has been established.</p><button class="link" data-case="FI-002">Review case brief →</button></div></div><div class="panelfoot">Consequential decisions remain with the Strategic Intelligence Officer.</div></article>
@@ -26,8 +26,9 @@
   <article class="panel"><div class="panelhead"><div><small>AREA OF RESPONSIBILITY</small><h3>Eastern Finland</h3></div><span class="pill blue">REGIONAL</span></div><div class="map"><div class="lake l1"></div><div class="lake l2"></div><div class="borderline"></div><span class="place jo">● JOENSUU</span><span class="place ku">● KUOPIO</span><span class="mapcaption">SCHEMATIC REGIONAL VIEW · NOT NAVIGATIONAL</span></div></article>
   <article class="panel"><div class="panelhead"><div><small>AINO KORHONEN · REGIONAL DIRECTOR</small><h3>Office priorities</h3></div></div><ul class="priorities"><li><i class="red"></i> Counterintelligence and threat assessment</li><li><i class="gold"></i> Russian state activity and influence</li><li><i class="blue"></i> Transportation and regional infrastructure</li><li><i class="green"></i> Ukraine and European security</li></ul><blockquote>“Maintain a clear distinction between established facts, source reporting and analytical judgment.”</blockquote></article>
  </div>
- <div class="engine-note"><span>◷</span><div><b>SIMULATION CLOCK · ONE REAL DAY = ONE SIMULATED DAY</b><p>This dashboard is the operations interface. Background progression, scheduled reporting and phone push notifications require the next backend integration; they are not active in this static build.</p></div><span class="pill amber">ENGINE CONNECTION PENDING</span></div>
+ <div class="engine-note"><span>◷</span><div><b>SIMULATION CLOCK · ONE REAL DAY = ONE SIMULATED DAY</b><p>This dashboard is the operations interface. Background progression, scheduled reporting and phone push notifications require the next backend integration; they are not active in this static build.</p></div><span class="pill amber">SCHEDULED ENGINE</span></div>
 
+ <div class="national-principles"><div><span>01</span><b>ITSENÄISYYS</b><small>Independence</small></div><div><span>02</span><b>RESILIENSSI</b><small>Resilience</small></div><div><span>03</span><b>VASTUU</b><small>Responsibility</small></div></div>
  <div class="engine-panel">
   <div class="panelhead"><div><small>AUTONOMOUS OPERATIONS · SIMULATION ENGINE</small><h3>Office activity continues</h3></div><span class="pill green" id="engine-status">LOCAL ENGINE ACTIVE</span></div>
   <div class="engine-metrics">
@@ -37,6 +38,11 @@
   </div>
   <p class="engine-explainer">The campaign advances by one simulated day for each real day elapsed. When you return, SISU catches up and records the intervening office activity. Major decisions remain with Doyle.</p>
   <div class="engine-actions"><button class="review" id="notify-btn">Enable browser alerts</button><span id="notify-status">Alerts require permission and work while this page is open.</span></div>
+ </div>
+ <div class="engine-panel backend-panel">
+  <div class="panelhead"><div><small>NATIONAL OPERATIONS NETWORK</small><h3>Campaign continuity</h3></div><span class="pill amber" id="backend-status">GITHUB SCHEDULED WORKER</span></div>
+  <p class="engine-explainer">The scheduled worker advances the campaign once per day and publishes a campaign-state record. The dashboard reads that record when opened. This is the first server-side layer; it does not yet generate AI-authored intelligence or deliver phone push notifications.</p>
+  <div class="engine-actions"><button class="review" id="refresh-state">Refresh campaign state</button><span id="state-status">Waiting for campaign-state file.</span></div>
  </div>
 </section>
 <section id="reports" class="view hidden"><div class="sectionhead"><div><small>INCOMING INTELLIGENCE</small><h2>Reporting inbox</h2><p>Review reporting, preserve uncertainty and distinguish source claims from assessment.</p></div><span class="pill amber" id="inboxcount">03 UNREVIEWED</span></div><div id="reportlist" class="reportlist"></div><p class="engine-footnote">Automatically generated campaign events are fictional simulation content, not real-world intelligence.</p></section>

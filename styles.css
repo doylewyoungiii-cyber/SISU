@@ -13,3 +13,33 @@
 .pill.green{background:#e5f3ed;color:#28785a}
 .reportcard.auto{border-left:4px solid #3d829b}
 @media(max-width:650px){.engine-metrics{grid-template-columns:1fr}.engine-actions{align-items:flex-start;flex-direction:column}}
+
+/* SISU 0.4 — Finnish civic-patriotic visual identity */
+:root{--sisu-blue:#0b2d45;--sisu-deep:#061a29;--sisu-ice:#eaf2f6;--sisu-white:#f8fbfc;--sisu-gold:#c5a45b}
+body{background:#edf2f5}
+.sidebar{background:linear-gradient(180deg,#061a29 0%,#0a2b42 100%)}
+.brand strong{letter-spacing:.18em}
+.crest{position:relative;border:1px solid rgba(235,245,250,.72);background:linear-gradient(135deg,#0a2c43,#143f5a);box-shadow:inset 0 0 0 3px rgba(255,255,255,.04)}
+.crest:before{content:"";position:absolute;left:50%;top:10%;bottom:10%;width:7px;background:#f5f8fa;transform:translateX(-50%)}
+.crest:after{content:"";position:absolute;top:50%;left:10%;right:10%;height:7px;background:#f5f8fa;transform:translateY(-50%)}
+.crest span,.crest i{display:none}
+.campaign{border-color:rgba(197,164,91,.5);background:linear-gradient(110deg,#12374f,#0d2a40)}
+.campaign b{letter-spacing:.13em}
+.nav.active{border-left-color:var(--sisu-gold)}
+.masthead{border:1px solid rgba(197,164,91,.32);box-shadow:0 10px 30px rgba(8,31,47,.12)}
+.mast-copy{background:linear-gradient(145deg,#092a41,#12415d)}
+.mast-copy h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.025em}
+.mast-copy .eyebrow{color:#d9c58f}
+.mast-meta span:first-child{color:#e2ce98}
+.landscape{background:linear-gradient(180deg,#9db6c1 0%,#416c7d 48%,#0c3046 100%)}
+.landscape:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,25,39,.3),transparent 55%);pointer-events:none}
+.national-principles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.national-principles>div{position:relative;overflow:hidden;border:1px solid #d7e0e5;border-radius:10px;background:linear-gradient(120deg,#fff,#f0f5f7);padding:15px 16px}
+.national-principles span{display:block;color:#b3944e;font-size:10px;letter-spacing:1.5px;font-weight:900;margin-bottom:8px}
+.national-principles b{display:block;color:#123b53;letter-spacing:1.2px;font-size:12px}
+.national-principles small{display:block;color:#718493;margin-top:4px}
+.engine-panel{border-top:3px solid #c5a45b}
+.backend-panel{border-top-color:#0e5577}
+.pill.green{background:#e7f2ed;color:#28785a}
+footer{border-top:1px solid #d5e0e6}
+@media(max-width:650px){.national-principles{grid-template-columns:1fr}}

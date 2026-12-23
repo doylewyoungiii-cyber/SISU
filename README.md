@@ -1,18 +1,35 @@
-# SISU — Autonomous Operations 0.3
+# SISU 0.4 — National Operations
 
-This is the next static-site prototype for the Finnish campaign.
+## Finnish identity
+This build uses a civic-patriotic Finnish identity: independence, resilience, responsibility, national sovereignty and public safety. The Finnish motto "Vapaa. Vahva. Valpas." means "Free. Strong. Vigilant." This is a fictional simulation, not an official Finnish government or intelligence service.
 
 ## Install
-Upload `index.html`, `styles.css`, and `app.js` to the root of the SISU GitHub repository, replacing the existing files. Keep GitHub Pages configured to deploy `main` from `/ (root)`.
+Upload the contents of this ZIP to the root of your existing SISU GitHub repository, preserving the `.github` and `data` folders. Replace existing `index.html`, `styles.css`, and `app.js`. Add the new files and folders:
+- `.github/workflows/daily-cycle.yml`
+- `.github/scripts/advance_campaign.py`
+- `data/campaign-state.json`
+- `manifest.webmanifest`
+- `service-worker.js`
+- `assets/sisu-mark.svg`
 
-## What changed
-- One real day advances one simulated campaign day.
-- The local simulation clock catches up elapsed days when the dashboard is reopened.
-- Each elapsed simulated day adds a routine fictional office update to the reporting inbox.
-- Report review state and simulation progress are saved in this browser's localStorage.
-- Browser notifications can be enabled, but only while the page is open and running.
+Then open GitHub repository Settings → Pages and ensure deployment from `main` / root is enabled.
 
-## Important limitations
-This is a local browser prototype, not yet a true always-on server simulation. It does not execute while every browser is closed, synchronize between devices, or send reliable background push notifications. Those capabilities require a hosted backend, database, scheduled worker, and push-notification service. Do not treat generated fictional content as real intelligence.
+## Enable the scheduled campaign cycle
+The workflow `.github/workflows/daily-cycle.yml` runs daily at 05:15 UTC (07:15 EET during Finnish winter time; 08:15 EEST during summer time) and can also be run manually from the Actions tab. On each run it increments the simulated day, creates one routine fictional office update, and commits the state file. GitHub scheduled workflows may be delayed and are not guaranteed to run at an exact minute. The first scheduled run increments the seed state from day 1 to day 2.
 
-The daily event generator intentionally creates routine office updates rather than inventing real-world geopolitical events or making consequential decisions for Doyle.
+After uploading, go to Actions. If GitHub asks, enable workflows. Open "SISU Daily Campaign Cycle" and use "Run workflow" once to test. Then open the site and click "Refresh campaign state."
+
+## What this build does and does not do
+- Server-side scheduled daily campaign progression via GitHub Actions.
+- Published JSON campaign state that the dashboard can read.
+- Installable PWA shell and basic offline caching.
+- Dashboard can refresh state from the published file.
+
+Not yet implemented:
+- AI-authored independent staff decisions or nuanced narrative.
+- Secure multi-device user accounts or database.
+- Web Push notifications when the app is closed. Browser permission prompts alone do not provide background push. Reliable push requires subscription capture, a push service, VAPID keys and a server-side sender.
+- A robust audit log and conflict-safe multi-user state.
+
+## Fictional content and safety
+All campaign events are invented routine simulation updates. This workflow does not scrape real intelligence or claim real-world events. The user-controlled character Doyle retains all consequential decisions. Never use the simulation as a source of real-world intelligence.

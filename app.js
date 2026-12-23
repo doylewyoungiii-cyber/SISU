@@ -116,3 +116,32 @@ if(notifyButton){
 }
 catchUp();render();updateEngineUI();
 setInterval(()=>{const old=engine.day;catchUp();if(engine.day!==old)render();updateEngineUI();},60000);
+
+// SISU 0.4 — read the scheduled server-side campaign state published by GitHub Actions.
+async function refreshCampaignState(){
+ const status=document.getElementById('state-status');
+ const dayNode=document.getElementById('sim-day');
+ const dateNode=document.getElementById('sim-date');
+ const nextNode=document.getElementById('next-cycle');
+ try{
+  const response=await fetch('data/campaign-state.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Campaign state not published yet');
+  const state=await response.json();
+  if(Number.isFinite(state.day)){
+   engine.day=Math.max(engine.day,state.day);
+   if(dayNode)dayNode.textContent=String(engine.day).padStart(3,'0');
+   if(dateNode&&state.date)dateNode.textContent=state.date;
+   if(nextNode)nextNode.textContent='Next scheduled daily run';
+   saveEngine();
+  }
+  if(status)status.textContent=`Server state loaded · day ${String(state.day).padStart(3,'0')} · updated ${state.updated_utc||'recently'}`;
+  if(state.events&&Array.isArray(state.events)){
+   engine.events=state.events.map(e=>({...e,automatic:true}));
+   saveEngine();render();
+  }
+ }catch(err){if(status)status.textContent='Server state not available yet. Complete the GitHub Actions setup in README.'}
+}
+const refreshStateButton=document.getElementById('refresh-state');
+if(refreshStateButton)refreshStateButton.addEventListener('click',refreshCampaignState);
+refreshCampaignState();
+if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}))}

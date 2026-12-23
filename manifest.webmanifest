@@ -1,0 +1,16 @@
+{
+  "name": "SISU \u2014 Finnish Intelligence Simulation",
+  "short_name": "SISU",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071b2b",
+  "theme_color": "#071b2b",
+  "icons": [
+    {
+      "src": "assets/sisu-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
