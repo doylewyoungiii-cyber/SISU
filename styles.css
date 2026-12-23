@@ -267,3 +267,24 @@ footer{border-top:1px solid #d5e0e6}
 .people-toolbar,.situation-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 14px;margin:0 0 13px;background:#eaf1f5;border:1px solid #d8e3e9;border-radius:5px;color:#496273;font-size:10px}.peoplegrid{grid-template-columns:repeat(3,minmax(0,1fr))}.person{min-height:78px}.person .initial{flex:none}.person small{line-height:1.55}.situation-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.situation-card{display:flex;flex-direction:column;align-items:flex-start;min-height:205px}.situation-card h3{font-size:15px;line-height:1.3}.situation-card p{flex:1}.situation-card .review{margin-top:12px;background:#eaf1f5;border-color:#cbd9e1;color:#244e68;font-weight:800;letter-spacing:.35px}.situation-work{scroll-margin-top:18px}.dossier-sources{display:flex;flex-direction:column;gap:8px}.dossier-link{display:inline-block;margin:3px 10px 3px 0;color:#28658a;font-size:11px;font-weight:700;text-decoration:none}.dossier-link:hover{text-decoration:underline}.choice-btn{width:100%;text-align:left}.choice-btn b{display:block}.choice-btn span{display:block;margin-top:5px}.engine-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;color:#71818d;font-size:10px}.outcome{padding:12px 14px;margin:12px 0;background:#f3f6f8;border-left:3px solid var(--gold);font-size:11px;line-height:1.55}.dossier-note{margin:14px 0;padding:12px 14px;background:#edf3f6;border:1px solid #d8e3e9;border-radius:5px;color:#526b7a;font-size:11px;line-height:1.6}
 @media(max-width:900px){.peoplegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.situation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.people-toolbar,.situation-toolbar{align-items:flex-start;flex-direction:column}.peoplegrid,.situation-grid{grid-template-columns:1fr}}
+
+/* SISU 2.4 — unified situation-room palette and readable assessment hierarchy */
+.situation-toolbar,.people-toolbar{background:#142536;border:1px solid #2b4255;color:#b7c7d5}
+.situation-card{background:#142536;border:1px solid #2b4255;border-top:2px solid #42677d;color:#e6edf3;box-shadow:0 5px 16px rgba(0,0,0,.12)}
+.situation-card:hover{border-color:#527d94;transform:translateY(-1px)}
+.situation-card h3{color:#edf3f7}.situation-card p{color:#aebdca}.situation-card .meta{color:#91a9b9}
+.situation-card .review{background:#203d50;border:1px solid #42677d;color:#e0edf5}
+.situation-work{background:#101e2b;border:1px solid #2b4255;border-radius:12px;padding:22px;color:#e6edf3}
+.situation-work h2{color:#f0f4f7}.situation-work h3{color:#dce8ef}.situation-work .brief{color:#b8c7d2}
+.dossier-grid{gap:12px}.dossier-panel{background:#172a3a;border:1px solid #30495c;border-radius:9px;color:#e4edf3}
+.dossier-panel .meta{color:#91afc0;font-size:10px;letter-spacing:.09em;font-weight:800}
+.dossier-panel h3{color:#edf3f7}.dossier-panel li{color:#c5d1da}.dossier-panel p{color:#c5d1da;line-height:1.6;font-size:13px}
+.dossier-panel.assessment-panel{border-left:3px solid #c29a52;background:#1b3041}
+.assessment-confidence{margin-top:12px;padding-top:10px;border-top:1px solid #344e60;color:#c5d1da;font-size:11px}
+.assessment-confidence b{color:#d8b875;text-transform:uppercase;letter-spacing:.05em}
+.dossier-sources p{color:#aebdca}.dossier-link{background:#20384a;border-color:#3a566b;color:#d7e7f0}.dossier-link:hover{background:#29475c;border-color:#79a9c0;color:#fff}
+.dossier-note{background:#1a3040;border:1px solid #30495c;border-left:3px solid #c29a52;color:#bdcbd5;border-radius:7px}
+.choice-btn{background:#172b3b;border:1px solid #365166;border-radius:8px;color:#e5edf3;padding:14px 15px;transition:background .15s,border-color .15s}
+.choice-btn:hover{background:#203d50;border-color:#6c9bb2}.choice-btn b{color:#edf4f8}.choice-btn span{color:#b6c6d1;line-height:1.5}
+.outcome{background:#1a3040;border-left-color:#c29a52;color:#cbd6de;border-radius:5px}.engine-actions{color:#9eb0bd}
+#situation-list .situation-card .review:focus-visible,.choice-btn:focus-visible,.dossier-link:focus-visible{outline:2px solid #d8b875;outline-offset:2px}
