@@ -54,7 +54,7 @@ $('#reportlist').innerHTML=reports.map(r=>`<article class="reportcard ${r.review
 $('#caselist').innerHTML=cases.map(c=>`<article class="casecard"><span class="pill ${c.tone==='red'?'amber':'blue'}">${c.status}</span><div class="meta">${c.id}</div><h3>${c.name}</h3><p>${c.summary}</p><div class="question"><div class="meta">CENTRAL QUESTION</div><p>${c.question}</p></div><button class="link" data-case="${c.id}">Open case record →</button></article>`).join('');
 $('#peoplelist').innerHTML=people.map(p=>`<article class="person"><div class="initial">${p[0]}</div><div><b>${p[1]}</b><small>${p[2]}<br>${p[3]}</small></div></article>`).join('');
 $('#sourcerows').innerHTML=sources.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td><span class="tag ${s[2]==='Established'?'green':s[2]==='Developing'?'amber':'blue'}">${s[2].toUpperCase()}</span></td><td>${s[3]}</td></tr>`).join('')}
-function view(v){active=v;document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$('#'+v).classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('#viewtitle').textContent=({overview:'Situation room',reports:'Reporting inbox',cases:'Investigations',people:'Personnel',sources:'Source register'})[v]}
+function view(v){active=v;document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$('#'+v).classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('#viewtitle').textContent=({overview:'Situation room',reports:'Reporting inbox',cases:'Investigations',people:'Personnel',sources:'Source register',situations:'Live situations'})[v]}
 function caseModal(id){const c=cases.find(x=>x.id===id);$('#modalbody').innerHTML=`<div class="eyebrow">FICTIONAL CASE RECORD · ${c.id}</div><h2>${c.name}</h2><p>${c.summary}</p><h3>Central question</h3><p>${c.question}</p><h3>Competing hypotheses</h3><ol>${c.hypotheses.map(x=>`<li>${x}</li>`).join('')}</ol><p>These are working hypotheses, not findings. No conclusion should be reached without corroborated reporting and appropriate authorization.</p>`;$('#modal').classList.remove('hidden')}
 document.addEventListener('click',e=>{const n=e.target.closest('[data-view]');if(n)view(n.dataset.view);const c=e.target.closest('[data-case]');if(c)caseModal(c.dataset.case);const r=e.target.closest('[data-review]');if(r){const d=saved();if(!d.includes(r.dataset.review))d.push(r.dataset.review);localStorage.setItem('sisuReviewedV2',JSON.stringify(d));render()}});
 $('#close').onclick=()=>$('#modal').classList.add('hidden');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.add('hidden')};
@@ -254,8 +254,8 @@ document.addEventListener('click',e=>{
 // SISU 0.7 — interactive geographic intelligence picture.
 let sisuMap=null, cityLayer=null, caseLayer=null, regionalLayer=null, mapTiles=null;
 const mapTileSets={
- dark:{url:'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',attr:'&copy; OpenStreetMap contributors &copy; CARTO'},
- light:{url:'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',attr:'&copy; OpenStreetMap contributors'}
+ dark:{url:'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',attr:'&copy; OpenStreetMap contributors',dark:true},
+ light:{url:'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',attr:'&copy; OpenStreetMap contributors',dark:false}
 };
 function initSisuMap(){
  const el=document.getElementById('sisu-map');
@@ -285,7 +285,9 @@ function setMapTiles(style){
  if(!sisuMap||!window.L)return;
  if(mapTiles)sisuMap.removeLayer(mapTiles);
  const t=mapTileSets[style]||mapTileSets.dark;
- mapTiles=L.tileLayer(t.url,{maxZoom:18,attribution:t.attr}).addTo(sisuMap);
+ mapTiles=L.tileLayer(t.url,{maxZoom:19,attribution:t.attr}).addTo(sisuMap);
+ const pane=mapTiles.getPane();
+ if(pane)pane.style.filter=t.dark?'invert(1) hue-rotate(180deg) saturate(.72) brightness(.82)':'none';
 }
 function bindMapLayers(){
  [['layer-cities',cityLayer],['layer-cases',caseLayer],['layer-regional',regionalLayer]].forEach(([id,layer])=>{
@@ -313,3 +315,69 @@ async function initSharedPersistence(){
  }catch(e){if(status)status.textContent='DATABASE CONNECTION ISSUE'}
 }
 initSharedPersistence();
+
+
+// SISU 0.8 — player-driven situations. Progress and decisions persist in this browser.
+const PLAY_KEY='sisuPlayableCampaignV1';
+const situations=[
+{id:'SIT-001',tag:'COUNTERINTELLIGENCE · FI-002',title:'The contractor relationship',urgency:'PRELIMINARY · NO ESPIONAGE ESTABLISHED',brief:'A routine compliance review has produced a new question about the government contractor employee already associated with FI-002. The employee has voluntarily disclosed that the Russian business contact introduced them to a potential supplier. The employee says the contact was social and commercial, not intelligence-related. The disclosure is incomplete, and no protected information disclosure has been established.',facts:['The employee has made a partial voluntary disclosure.','The contact’s business role is not yet independently verified.','The contractor’s security office requests proportionate guidance.'],stages:[
+{prompt:'Aino wants your initial direction. What should the office prioritize?',choices:[
+{label:'Clarify the relationship first',desc:'Request a documented, proportionate account of the relationship and its commercial context.',result:'Aino supports a narrow fact-finding phase. The employee is not treated as an established security threat.',next:'The contractor’s security officer provides a short written chronology. It contains two gaps around the timing of the supplier introduction. The officer asks whether the office wants to examine those gaps or keep the review at its current scope.',choices:[
+{label:'Resolve the chronology gaps',desc:'Ask for the missing dates and business context before drawing conclusions.',result:'The assessment remains open. A limited chronology review is tasked; no adverse finding is made.'},
+{label:'Keep the review narrow for now',desc:'Record the gaps and avoid expanding the inquiry without additional grounds.',result:'The review remains preliminary. Aino notes the unresolved gaps in the case record.'}]}
+,{label:'Refer the commercial aspect to analysis',desc:'Ask Mikael to assess whether the supplier introduction has a plausible public commercial context.',result:'Mikael is assigned a limited context review. He cautions that commercial plausibility would not resolve the counterintelligence question.'},
+{label:'Recommend no further regional action',desc:'Record the disclosure and leave the matter with the contractor’s existing compliance process.',result:'The regional office does not expand its work. FI-002 remains a preliminary lead and is not closed.'}
+]}]},
+{id:'SIT-002',tag:'STRATEGIC INTELLIGENCE · FI-001-C',title:'A corporate connection emerges',urgency:'ANALYTIC LEAD · UNCORROBORATED',brief:'Mikael has found a publicly available corporate filing that appears to connect an intermediary associated in earlier reporting with a company in the Northbridge Strategic Holdings network. The filing is genuine, but the identity match is not conclusive. It could be a similarly named entity. Mikael recommends treating this as a lead, not a finding.',facts:['The filing is publicly available and authentic.','The identity match is uncertain.','No evidence of state direction is established.'],stages:[
+{prompt:'How should the office handle the possible connection?',choices:[
+{label:'Verify the entity match',desc:'Ask Mikael to compare identifiers and corporate history before updating the assessment.',result:'A verification task is opened. The corporate link remains unconfirmed and the working hypotheses are unchanged.',next:'Mikael reports that two identifiers match, but the ownership chain remains incomplete. Sofia asks whether to seek independent context or wait for documentary confirmation.',choices:[
+{label:'Seek independent context',desc:'Ask for a separate analytical review using lawful, available records.',result:'A second-source validation task is created. Confidence remains low until it returns.'},
+{label:'Wait for stronger documentation',desc:'Avoid expanding the work until the ownership chain can be established.',result:'The lead is retained with a clear caveat. No change is made to the assessment.'}]}
+,{label:'Update the case as a confirmed link',desc:'Treat the match as established and elevate the concern.',result:'Mikael objects: the evidence does not support confirmation. The director records disagreement and requires the assessment to remain qualified.'},
+{label:'Archive as likely coincidence',desc:'Do not allocate more resources to an uncertain name match.',result:'The lead is archived as unverified. It can be reopened if stronger information emerges.'}
+]}]},
+{id:'SIT-003',tag:'REGIONAL SECURITY · TRANSPORT',title:'A rail-service disruption',urgency:'PUBLIC REPORTING · DEVELOPING',brief:'A regional rail operator has publicly reported an interruption affecting services in eastern Finland. Initial public information describes a technical fault and delays. There is no verified indication of sabotage or hostile activity. Antti asks whether the office should monitor the public updates or prepare a broader regional assessment.',facts:['A service interruption is publicly reported.','The operator currently describes a technical fault.','No hostile cause has been established.'],stages:[
+{prompt:'What is the appropriate initial posture?',choices:[
+{label:'Monitor verified public updates',desc:'Ask Antti to track official operator and authority updates without implying a security cause.',result:'The office maintains a proportionate watch. The incident remains a transport disruption, not a counterintelligence event.'},
+{label:'Prepare a regional impact note',desc:'Ask Antti and Mikael to assess possible knock-on effects for regional transport.',result:'A short impact note is commissioned. The task is explicitly separated from any attribution assessment.'},
+{label:'Escalate as possible hostile activity',desc:'Request an immediate security escalation despite the absence of evidence.',result:'Aino challenges the proposed escalation. She asks for an evidentiary basis before the office labels a routine technical disruption as hostile.'}
+]}]}
+];
+let playState=loadPlayState(), pace='brief', currentSituation=null;
+function loadPlayState(){try{return JSON.parse(localStorage.getItem(PLAY_KEY))||{progress:{},log:[]}}catch{return {progress:{},log:[]}}}
+function savePlayState(){localStorage.setItem(PLAY_KEY,JSON.stringify(playState))}
+function renderSituations(){
+ const host=$('#situation-list');if(!host)return;
+ host.innerHTML=situations.map(s=>{const pr=playState.progress[s.id];const done=pr?.done;return `<article class="situation-card"><div class="meta">${s.tag}</div><h3>${s.title}</h3><p>${s.brief.slice(0,190)}…</p><div class="meta">${done?'COMPLETED':pr?'IN PROGRESS':s.urgency}</div><button class="review" data-play="${s.id}">${done?'Review outcome':pr?'Resume situation':'Enter situation →'}</button></article>`}).join('');
+ $('#nav-situations').textContent=String(situations.filter(s=>!playState.progress[s.id]?.done).length).padStart(2,'0');
+ $('#decision-log').innerHTML=playState.log.length?playState.log.slice(-8).reverse().map(x=>`<div class="log-row"><b>${x.title}</b> · ${x.choice}<br><span>${x.outcome}</span></div>`).join(''):'<div class="log-row">No player decisions recorded yet. Your choices will appear here.</div>';
+}
+function openSituation(id){
+ currentSituation=situations.find(s=>s.id===id);if(!currentSituation)return;
+ if(!playState.progress[id])playState.progress[id]={stage:0,done:false,history:[]};
+ renderSituationStage();$('#situation-work').classList.remove('hidden');
+}
+function renderSituationStage(){
+ const s=currentSituation,pr=playState.progress[s.id],stage=s.stages[pr.stage]||s.stages[s.stages.length-1];
+ const host=$('#situation-work');
+ const prior=pr.history.length?`<div class="outcome"><b>Previous decision:</b> ${pr.history[pr.history.length-1].choice}<br>${pr.history[pr.history.length-1].result}</div>`:'';
+ if(pr.done){host.innerHTML=`<div class="eyebrow">${s.tag} · CLOSED SESSION</div><h2>${s.title}</h2><p class="brief">You have completed this situation. Your decisions remain in the campaign record.</p>${pr.history.map(h=>`<div class="outcome"><b>${h.choice}</b><br>${h.result}</div>`).join('')}<button class="review" id="close-situation">Return to situation list</button>`;$('#close-situation').onclick=()=>{$('#situation-work').classList.add('hidden');renderSituations()};return}
+ const choices=stage.choices.map((c,i)=>`<button class="choice-btn" data-choice="${i}"><b>${c.label}</b><span>${pace==='brief'?c.desc.split('.')[0]+'.':c.desc}</span></button>`).join('');
+ host.innerHTML=`<div class="eyebrow">${s.tag} · DECISION ${pr.stage+1}</div><h2>${s.title}</h2><p class="brief">${s.brief}</p><div class="situation-facts">${s.facts.map(f=>`<div>${f}</div>`).join('')}</div><h3>${stage.prompt}</h3><div class="choice-list">${choices}</div>${prior}<div class="engine-actions"><button class="review" id="pause-situation">Pause and return later</button><span>Decision ${pr.stage+1} of ${s.stages.length}${pace==='deep'?' · Full briefing mode':''}</span></div>`;
+ host.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>chooseSituation(Number(b.dataset.choice)));
+ $('#pause-situation').onclick=()=>{$('#situation-work').classList.add('hidden');renderSituations()};
+}
+function chooseSituation(i){
+ const s=currentSituation,pr=playState.progress[s.id],stage=s.stages[pr.stage],c=stage.choices[i];if(!c)return;
+ const record={title:s.title,choice:c.label,outcome:c.result,time:new Date().toISOString()};
+ pr.history.push({choice:c.label,result:c.result});playState.log.push(record);
+ if(c.next&&c.choices){pr.customStages=pr.customStages||[];pr.customStages.push({prompt:c.next,choices:c.choices});}
+ const totalStages=s.stages.length+(pr.customStages||[]).length;
+ if(pr.stage>=totalStages-1)pr.done=true;else pr.stage++;
+ savePlayState();renderSituations();renderSituationStage();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)openSituation(b.dataset.play)});
+document.querySelectorAll('[data-pace]').forEach(b=>b.addEventListener('click',()=>{pace=b.dataset.pace;document.querySelectorAll('[data-pace]').forEach(x=>x.classList.toggle('active',x===b));$('#pace-description').textContent=pace==='brief'?'A concise briefing, one or two decisions, and an immediate office update.':'Expanded context, fuller choice descriptions, and a longer decision sequence. You can still pause at any time.';if(currentSituation&&!$('#situation-work').classList.contains('hidden'))renderSituationStage()}));
+const oldView=view;
+view=function(v){oldView(v);if(v==='situations')renderSituations();if(v==='overview'&&sisuMap)setTimeout(()=>sisuMap.invalidateSize(),150)};
+renderSituations();

@@ -1,23 +1,31 @@
-# SISU 0.7 — Regional Intelligence & Shared Persistence Foundation
+# SISU 0.8 — Playable Campaign
 
-## Map
-The schematic panel has been replaced with an interactive Leaflet map centered on eastern Finland.
-- High-detail OpenStreetMap base map, including mapped roads, railways, settlements and water features.
-- Switchable dark operations and light cartographic basemaps.
-- Toggleable city, regional-office and fictional case-context layers.
-- Joensuu, Kuopio, Lappeenranta, Mikkeli, Kitee and Lieksa city markers.
-- Fictional case markers are deliberately approximate regional context, not actual subject or facility locations.
-- Map tiles require an internet connection. OpenStreetMap attribution is displayed.
+## What changed
+
+### Map repair
+- Removed the CARTO tile endpoint that displayed an API-key watermark.
+- Both Operations and Cartographic styles now use standard OpenStreetMap tiles, with the Operations style applying a dark visual filter in the browser.
+- No CARTO key is required. OSM tiles need an internet connection and attribution remains visible.
+- City, case and regional-context layers are checked by default and can be toggled.
+
+### Playable situations
+The new Live Situations area contains three fictional, decision-driven scenarios:
+- FI-002 contractor relationship (counterintelligence)
+- FI-001-C corporate connection (strategic analysis)
+- Regional rail-service disruption (regional security)
+
+Each situation contains a briefing, known facts, a decision point and an outcome. Some decisions create follow-up stages. Characters can disagree with Doyle, and choices can have institutional consequences. The simulation does not decide for Doyle.
+
+### Flexible session length
+- Quick session (5–10 minutes): concise choice descriptions and short play.
+- Full session (20–30 minutes): fuller context and longer decision descriptions.
+- Pause and return later at any decision.
+
+### Persistence
+Situation progress and the decision log are stored in browser localStorage. They persist in the same browser on the same device. They do not yet sync between devices or users. Shared database synchronization is planned but not active.
 
 ## Install
-Upload the contents of this ZIP to the root of the existing SISU repository. Replace `index.html`, `styles.css`, `app.js`, and `service-worker.js`. Add `backend-config.js` and `supabase-schema.sql`. Preserve the existing `.github`, `data`, and `assets` folders, including the scheduled workflow and daily report script.
+Upload the contents of this ZIP to the root of your existing SISU repository, replacing matching files and preserving the `.github`, `data`, and `assets` folders. Hard refresh the site after deployment (Command + Shift + R).
 
-## Shared database foundation
-This build includes a Supabase configuration placeholder and starter SQL schema. It does not connect to a database until you create a Supabase project, run `supabase-schema.sql` in its SQL editor, and enter the project URL and anon/public key in `backend-config.js`. Never put a service_role key in browser code. The current decision/task records remain local browser storage until authenticated write policies and synchronization are configured.
-
-## Limits
-- GitHub Actions continues to advance the campaign and publish fictional daily reports.
-- The map uses public OpenStreetMap data; it is geographic context, not a live operational intelligence feed.
-- The Supabase adapter currently checks for a shared campaign-state connection; full two-way synchronization and authentication are a subsequent step.
-- Browser notifications are not background push notifications.
-- All case markers and reports are fictional. No real-world operational actions are performed.
+## Important
+All situations, reports, personnel and case material are fictional. The map is geographic context only. This is a simulation, not a real intelligence system or source of real-world operational instructions.

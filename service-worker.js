@@ -1,4 +1,4 @@
-const CACHE='sisu-v7-static';
+const CACHE='sisu-v8-playable';
 const ASSETS=['./','index.html','styles.css','app.js','backend-config.js','manifest.webmanifest','data/campaign-state.json','assets/sisu-mark.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('sisu-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
