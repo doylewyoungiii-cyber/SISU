@@ -240,3 +240,14 @@ footer{border-top:1px solid #d5e0e6}
 .directorate-columns ul{margin:0;padding-left:18px}.directorate-columns li{font-size:12px;line-height:1.55;color:var(--text);padding:3px 0}
 .directorate-caveat{font-size:10px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:15px 0 0}
 @media(max-width:600px){.directorate-columns{grid-template-columns:1fr}.directorate-detail-head .review{width:100%}}
+
+.dossier-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.dossier-panel{background:rgba(13,25,38,.72);border:1px solid var(--line,#283a4c);border-radius:12px;padding:16px;min-width:0}
+.dossier-panel h3{margin:8px 0;font-size:16px}
+.dossier-panel ul{padding-left:19px;margin:10px 0 0}
+.dossier-panel li{margin:7px 0;color:var(--muted,#aab8c7);line-height:1.45}
+.dossier-link{display:inline-block;margin:7px 8px 0 0;padding:8px 10px;border:1px solid var(--line,#34495e);border-radius:7px;color:var(--text,#e8eef4);text-decoration:none;font-size:12px}
+.dossier-link:hover{border-color:var(--accent,#5d9cbd);color:var(--accent,#8bc5e0)}
+.dossier-sources p,.dossier-note{color:var(--muted,#aab8c7);font-size:13px;line-height:1.5}
+.dossier-note{padding:13px 15px;border-left:3px solid var(--accent,#5d9cbd);background:rgba(30,54,70,.35);margin:14px 0 22px}
+@media(max-width:760px){.dossier-grid{grid-template-columns:1fr}}
