@@ -9,6 +9,43 @@ const reports=[
 {id:'RPT-261223-02',title:'FI-17 — Commercial property reporting',origin:'HUMINT reporting channel',time:'07:52 EET',type:'SOURCE REPORT',summary:'A source update concerning regional commercial property activity has been logged. Details require source evaluation and corroboration.',reviewed:false},
 {id:'RPT-261223-03',title:'Ukraine and wider European security',origin:'Mikael Laine · Strategic Analysis',time:'08:05 EET',type:'ANALYTIC NOTE',summary:'A short assessment has been circulated for the morning meeting. Confirmed developments and analytical implications are separated in the full note.',reviewed:false}
 ];
+const reportDetails={
+'RPT-261223-01':{
+classification:'REGIONAL SITUATION · ROUTINE',
+body:'The regional monitoring desk completed its overnight review of publicly available reporting and authorized national summaries. No independently confirmed incident affecting eastern Finland has been identified. Routine cross-border commercial activity continues, but the desk has not identified a development that meets the threshold for escalation.',
+facts:['No verified security incident requiring immediate regional response.','No corroborated indication of disruption to transport infrastructure.','The review is limited to the information available to the regional desk.'],
+source:'Regional monitoring desk; compiled from authorized summaries and routine monitoring.',
+confidence:'Moderate confidence in the limited conclusion that no reportable incident has been identified. This is not proof that no incident exists.',
+assessment:'Maintain routine monitoring. Avoid treating an absence of reporting as evidence of absence.',
+choices:[
+{label:'Accept routine posture',desc:'Close this report with no change to office priorities.',effect:'Routine posture retained. The desk will include the matter in its next daily summary.',kind:'posture'},
+{label:'Request a focused regional reassessment',desc:'Ask Mikael and Antti for a short joint review of transport and regional security indicators.',effect:'A joint reassessment is added to the office task list. It will compete with existing analytical work.',kind:'task'}
+]},
+'RPT-261223-02':{
+classification:'HUMINT · SOURCE REPORT · FI-17',
+body:'FI-17 reports that a commercial property intermediary has recently discussed renewed interest in several logistics-adjacent properties in eastern Finland. The source does not claim to know the ultimate purchaser or the purpose of the interest. The reporting may relate to ordinary market activity. No evidence of foreign-state direction is included in the report.',
+facts:['The source describes conversations about logistics-adjacent commercial property.','The ultimate purchaser and financing arrangements are unknown.','The source has not provided documentary corroboration.'],
+source:'FI-17 · established access in logistics and industrial property. The source is independent of the office.',
+confidence:'Source reliability: established history, but this specific information remains uncorroborated. Information credibility: presently undetermined.',
+assessment:'Potentially relevant to FI-001-C, but the report does not establish a connection to Black Sea Meridian Group or Northbridge Strategic Holdings.',
+choices:[
+{label:'Request corroboration and preserve uncertainty',desc:'Ask for independent confirmation through authorized analytical channels; do not widen the case yet.',effect:'FI-001-C receives a corroboration requirement. The working assessment remains unchanged pending evidence.',kind:'corroborate'},
+{label:'Refer to Mikael for corporate-context assessment',desc:'Have the Russia and strategic analysis desk compare the report with existing corporate research.',effect:'Mikael is assigned a limited context review. FI-001-C gains an analytical task, not a new finding.',kind:'analysis'},
+{label:'Record but take no further action',desc:'Retain the report in the file without allocating additional resources.',effect:'The report is archived as an uncorroborated lead. No case status changes.',kind:'archive'}
+]},
+'RPT-261223-03':{
+classification:'STRATEGIC ANALYSIS · UKRAINE / EUROPE',
+body:'Mikael Laine’s morning note reviews the broader European security environment and the implications for Finland. The note identifies continued uncertainty in the regional security outlook but does not report a discrete new event requiring an immediate operational response. The principal value is contextual: developments affecting European defence planning may influence national preparedness priorities over time.',
+facts:['No specific new threat to Joensuu is identified in this note.','The assessment concerns strategic context rather than a confirmed local incident.','Longer-term implications for preparedness remain subject to national-level assessment.'],
+source:'Mikael Laine · Senior Analyst, Russia and Strategic Analysis.',
+confidence:'Moderate confidence in the broad contextual assessment; low confidence in any specific near-term forecast.',
+assessment:'Keep the issue in the strategic watch programme. Do not translate general geopolitical uncertainty into a local threat claim.',
+choices:[
+{label:'Include in weekly strategic review',desc:'Keep this as a standing agenda item for the office’s weekly assessment.',effect:'Ukraine and European security is added to the weekly review agenda.',kind:'agenda'},
+{label:'Request a concise Finland implications paper',desc:'Ask Mikael to separate national-level implications from regional relevance.',effect:'Mikael receives a short analytical task. No operational posture changes.',kind:'analysis'},
+{label:'Acknowledge and close',desc:'Accept the note as context without further tasking.',effect:'The note is acknowledged and retained in the strategic record.',kind:'archive'}
+]}
+};
 const $=s=>document.querySelector(s);let active='overview';
 function saved(){try{return JSON.parse(localStorage.getItem('sisuReviewedV2')||'[]')}catch{return []}}
 function render(){const done=saved();reports.forEach(r=>r.reviewed=done.includes(r.id));$('#open-count').textContent=String(reports.filter(r=>!r.reviewed).length).padStart(2,'0');$('#nav-reports').textContent=String(reports.filter(r=>!r.reviewed).length).padStart(2,'0');$('#inboxcount').textContent=`${reports.filter(r=>!r.reviewed).length} UNREVIEWED`;
@@ -145,3 +182,70 @@ const refreshStateButton=document.getElementById('refresh-state');
 if(refreshStateButton)refreshStateButton.addEventListener('click',refreshCampaignState);
 refreshCampaignState();
 if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}))}
+
+
+// SISU 0.6 — full report reader, explicit decisions, and persistent campaign effects.
+const DECISION_KEY='sisuDecisionLogV6';
+function readDecisions(){try{return JSON.parse(localStorage.getItem(DECISION_KEY)||'[]')}catch(e){return []}}
+function writeDecision(x){const a=readDecisions();a.unshift(x);localStorage.setItem(DECISION_KEY,JSON.stringify(a.slice(0,50)))}
+function reportById(id){
+ const r=[...reports,...engine.events].find(x=>x.id===id);
+ if(!r)return null;
+ if(reportDetails[id])return {...r,...reportDetails[id]};
+ if(r.detail)return {...r,...r.detail};
+ return {...r,classification:r.type||'OFFICE REPORT',body:r.summary||'No further narrative supplied.',facts:['This is a scheduled fictional office update.','No independent real-world event is asserted.'],source:r.origin||'Office reporting',confidence:'Routine internal update; not an independently verified intelligence finding.',assessment:'Retain as routine context unless further reporting changes its significance.',choices:[
+ {label:'Acknowledge and retain',desc:'Record that the report has been read.',effect:'The report is acknowledged and retained in the office record.',kind:'archive'},
+ {label:'Request an analytical follow-up',desc:'Ask the relevant desk to provide a short assessment.',effect:'An analytical follow-up is added to the office task list.',kind:'analysis'}
+ ]};
+}
+function openReport(id){
+ const r=reportById(id);if(!r)return;
+ const decisions=readDecisions().filter(x=>x.reportId===id);
+ $('#modalbody').innerHTML=`<div class="report-detail">
+ <div class="eyebrow">${r.classification||r.type} · ${r.id}</div>
+ <h2>${r.title}</h2>
+ <div class="meta">ORIGIN: ${r.origin} · ${r.time||'OFFICE REPORT'}${r.day?' · SIMULATED DAY '+String(r.day).padStart(3,'0'):''}</div>
+ <div class="detail-block"><h3>Report</h3><p>${r.body||r.summary}</p></div>
+ <div class="detail-block"><h3>Reported information</h3><ul>${(r.facts||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="detail-block source-warning"><h3>Source and confidence</h3><p>${r.source||r.origin}</p><p style="margin-top:8px">${r.confidence||'Assessment pending.'}</p></div>
+ <div class="detail-block"><h3>Analytical assessment</h3><p>${r.assessment||r.summary}</p></div>
+ <div><h3>Doyle's response</h3><p>Select how the office should handle this report. Each choice is recorded and changes the local campaign task/decision log. These are simulation consequences, not real-world actions.</p>
+ <div class="choice-list">${(r.choices||[]).map((c,i)=>`<button class="choice" data-report-choice="${r.id}" data-choice-index="${i}"><b>${c.label}</b><small>${c.desc}</small></button>`).join('')}</div></div>
+ ${decisions.length?`<div class="decision-result"><b>Previous response recorded</b>${decisions.map(d=>`<p>${d.choice} — ${d.result}</p>`).join('')}</div>`:''}
+ </div>`;
+ $('#modal').classList.remove('hidden');
+}
+const renderV6=render;
+render=function(){
+ renderV6();
+ const done=saved();
+ const combined=[...engine.events,...reports];
+ const open=combined.filter(r=>!done.includes(r.id)).length;
+ const count=$('#open-count'),nav=$('#nav-reports'),inbox=$('#inboxcount');
+ if(count)count.textContent=String(open).padStart(2,'0');
+ if(nav)nav.textContent=String(open).padStart(2,'0');
+ if(inbox)inbox.textContent=`${open} UNREVIEWED`;
+ const list=$('#reportlist');
+ if(list)list.innerHTML=combined.map(r=>`<article class="reportcard ${done.includes(r.id)?'reviewed':''} ${r.automatic?'auto':''}">
+ <div class="report-top"><div><div class="meta">${r.type} · ${r.id} · ${r.time||'DAILY CYCLE'}${r.automatic?' · SIMULATED DAY '+String(r.day).padStart(3,'0'):''}</div><h3>${r.title}</h3></div><span class="pill ${done.includes(r.id)?'green':'amber'}">${done.includes(r.id)?'REVIEWED':'AWAITING REVIEW'}</span></div>
+ <p class="report-summary">${r.summary}</p><div class="report-actions"><button class="report-open" data-open-report="${r.id}">Read full report & decide →</button><button class="review" data-review="${r.id}">${done.includes(r.id)?'Reviewed ✓':'Mark reviewed'}</button></div>
+ </article>`).join('');
+};
+document.addEventListener('click',e=>{
+ const open=e.target.closest('[data-open-report]');
+ if(open){openReport(open.dataset.openReport);return}
+ const pick=e.target.closest('[data-report-choice]');
+ if(pick){
+  const r=reportById(pick.dataset.reportChoice);const choice=r.choices[Number(pick.dataset.choiceIndex)];
+  if(!r||!choice)return;
+  const entry={reportId:r.id,reportTitle:r.title,choice:choice.label,result:choice.effect,kind:choice.kind,at:new Date().toISOString()};
+  writeDecision(entry);
+  const done=saved();if(!done.includes(r.id)){done.push(r.id);localStorage.setItem('sisuReviewedV2',JSON.stringify(done))}
+  const taskKey='sisuOfficeTasksV6';let tasks=[];try{tasks=JSON.parse(localStorage.getItem(taskKey)||'[]')}catch(e){}
+  if(choice.kind!=='archive'){tasks.unshift({title:choice.label,detail:choice.effect,reportId:r.id,status:'PENDING',at:entry.at});localStorage.setItem(taskKey,JSON.stringify(tasks.slice(0,30)))}
+  $('#modalbody').innerHTML=`<div class="report-detail"><div class="eyebrow">DECISION RECORDED · ${r.id}</div><h2>${choice.label}</h2><div class="decision-result"><b>Office consequence</b><p>${choice.effect}</p></div><p>Your response has been recorded in this browser's SISU decision log. Any resulting work is a simulated office task; no real-world action has been taken.</p><button class="report-open" id="return-inbox">Return to reporting →</button></div>`;
+  render();
+  return;
+ }
+ if(e.target.closest('#return-inbox')){$('#modal').classList.add('hidden');view('reports')}
+});
