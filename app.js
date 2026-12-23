@@ -455,7 +455,10 @@ async function sendTeamMessage(text){
     officePersonnel:chatPeople.map(x=>({name:x.name,role:x.role})),
     campaignDate:'23 December 2026 · simulation baseline'
    };
-   const context={campaign:'SISU Finland · Joensuu Regional Intelligence Office',campaignMemory,persona:{name:p.name,role:p.role,style:p.style},conversation:history.slice(-16)};
+   const context={campaign:'SISU Finland · Joensuu Regional Intelligence Office',campaignMemory,
+    directorGuidance:JSON.parse(localStorage.getItem('sisuDirectorRegisterV11')||'[]').slice(-30),
+    officeTasks:JSON.parse(localStorage.getItem('sisuOfficeTasksV11')||'[]').slice(-40),
+    persona:{name:p.name,role:p.role,style:p.style},conversation:history.slice(-16)};
    const response=await fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({character:p.id,message:text,context})});
    if(!response.ok)throw Error('Chat service returned '+response.status);
    const data=await response.json();reply=data.reply||data.message||'I do not have a response yet.';
@@ -479,3 +482,107 @@ function initTeamChat(){
 }
 const originalView09=view;
 view=function(v){originalView09(v);if(v==='teamchat')initTeamChat()};
+
+
+// SISU 1.1 — Director's Desk, authority levels and persistent local task register.
+(()=>{
+ const $1=s=>document.querySelector(s);
+ const read=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}};
+ const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+ const entriesKey='sisuDirectorRegisterV11',tasksKey='sisuOfficeTasksV11';
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const stamp=()=>new Date().toISOString();
+ function renderDesk(){
+  const entries=read(entriesKey),tasks=read(tasksKey),open=tasks.filter(t=>t.status!=='Completed');
+  const nav=$1('#nav-tasks');if(nav)nav.textContent=String(open.length).padStart(2,'0');
+  const count=$1('#task-count');if(count)count.textContent=String(open.length).padStart(2,'0')+' OPEN';
+  const list=$1('#task-list');
+  if(list)list.innerHTML=open.length?open.slice().reverse().map(t=>`<div class="task-item"><div class="task-top"><span class="authority ${t.level}">${esc(t.level.toUpperCase())}</span><span class="task-status">${esc(t.status)}</span></div><b>${esc(t.subject)}</b><p>${esc(t.text)}</p><small>Owner: ${esc(t.owner)} · ${esc(t.priority)} · Due: ${esc(t.due||'Not specified')}</small><div class="task-actions"><button data-task-done="${esc(t.id)}">Mark completed</button><button data-task-note="${esc(t.id)}">Add response</button></div></div>`).join(''):'<p class="empty-state">No outstanding office tasks.</p>';
+  const history=$1('#command-history');
+  if(history)history.innerHTML=entries.length?entries.slice().reverse().map(e=>`<div class="history-item"><div><span class="authority ${e.level}">${esc(e.level.toUpperCase())}</span> <b>${esc(e.subject)}</b><time>${new Date(e.created).toLocaleString()}</time></div><p>${esc(e.text)}</p><small>${esc(e.owner)} · ${esc(e.caseRef)}${e.response?' · Response: '+esc(e.response):''}</small></div>`).join(''):'<p class="empty-state">No director entries recorded yet.</p>';
+ }
+ const form=$1('#command-form');
+ if(form)form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const level=$1('#command-level').value,subject=$1('#command-subject').value.trim(),text=$1('#command-text').value.trim();
+  if(!subject||!text)return;
+  const entry={id:'DIR-'+Date.now(),level,subject,text,owner:$1('#command-owner').value,priority:$1('#command-priority').value,due:$1('#command-due').value.trim(),caseRef:$1('#command-case').value,created:stamp(),response:''};
+  const entries=read(entriesKey);entries.push(entry);write(entriesKey,entries);
+  if(level!=='comment'){
+   const tasks=read(tasksKey);tasks.push({...entry,status:'Open'});write(tasksKey,tasks);
+  }
+  form.reset();renderDesk();
+ });
+ document.addEventListener('click',e=>{
+  const done=e.target.closest('[data-task-done]');
+  if(done){const tasks=read(tasksKey),t=tasks.find(x=>x.id===done.dataset.taskDone);if(t){t.status='Completed';t.completed=stamp();write(tasksKey,tasks);renderDesk();}}
+  const note=e.target.closest('[data-task-note]');
+  if(note){const tasks=read(tasksKey),t=tasks.find(x=>x.id===note.dataset.taskNote);if(t){const answer=prompt('Record staff response / follow-up note:');if(answer&&answer.trim()){t.response=(t.response? t.response+'\n':'')+answer.trim();t.status='Response received';write(tasksKey,tasks);const es=read(entriesKey);es.push({...t,id:'RESP-'+Date.now(),level:'response',text:'Staff response: '+answer.trim(),created:stamp()});write(entriesKey,es);renderDesk();}}}
+  const review=e.target.closest('[data-report-response]');
+  if(review){const id=review.dataset.reportResponse;const r=reports.find(x=>x.id===id);if(r){view('command');$1('#command-level').value='request';$1('#command-subject').value=r.id+' · '+r.title;$1('#command-text').value='Respond to report: '+r.summary+'\n\nMy assessment / questions:\n\nFurther reporting requested:';$1('#command-case').value=id.includes('02')?'FI-001-C':'General / regional';$1('#command-owner').value=r.origin.includes('Mikael')?'Mikael Laine':r.origin.includes('HUMINT')?'Sofia Berg':'Office';}}
+  const exp=e.target.closest('#export-command');if(exp){const payload={entries:read(entriesKey),tasks:read(tasksKey)};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='SISU-director-register.json';a.click();URL.revokeObjectURL(url);}
+ });
+ // Add a response/tasking action to each incoming report card.
+ const oldRender=render;
+ render=function(){oldRender();document.querySelectorAll('#reportlist .reportcard').forEach(card=>{const id=card.querySelector('[data-review]')?.dataset.review;if(id&&!card.querySelector('[data-report-response]')){const b=document.createElement('button');b.className='review';b.dataset.reportResponse=id;b.textContent='Respond / request follow-up →';card.appendChild(b);}});renderDesk();};
+ renderDesk();
+ const oldView=view;
+ view=function(v){oldView(v);if(v==='command')renderDesk();};
+})();
+
+
+// SISU 1.1 addendum — daily direct messages from the office.
+(()=>{
+ const key='sisuDirectMessagesV11',cycleKey='sisuDirectMessageCycleV11';
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}};
+ const save=x=>localStorage.setItem(key,JSON.stringify(x));
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const unread=()=>read().filter(m=>!m.read).length;
+ function draw(){
+  const msgs=read().slice().reverse(),host=document.querySelector('#dm-list'),badge=document.querySelector('#nav-dm');
+  if(badge)badge.textContent=String(unread()).padStart(2,'0');
+  if(!host)return;
+  host.innerHTML=msgs.length?msgs.map(m=>`<article class="dm-card ${m.read?'read':''}"><div class="dm-card-top"><div><b>${esc(m.from)}</b><small>${esc(m.role)} · ${new Date(m.time).toLocaleString()}</small></div><span class="pill ${m.priority==='Urgent'?'red':m.priority==='Priority'?'amber':'blue'}">${esc(m.priority||'Routine')}</span></div><h3>${esc(m.subject)}</h3><p>${esc(m.text)}</p><div class="dm-actions"><button class="review" data-dm-read="${esc(m.id)}">${m.read?'Mark unread':'Mark read'}</button><button class="link" data-dm-reply="${esc(m.staffId)}">Reply in team chat →</button></div></article>`).join(''):'<p class="empty-state">No direct messages yet. The daily office cycle will populate this inbox.</p>';
+ }
+ function contextFor(p){
+  const state=(()=>{try{return JSON.parse(localStorage.getItem('sisuPlayableCampaignV1'))||{}}catch{return {}}})();
+  return {campaign:'SISU Finland · Joensuu Regional Intelligence Office',campaignMemory:{currentCases:cases.map(c=>({id:c.id,name:c.name,status:c.status,summary:c.summary,centralQuestion:c.question})),sourceRegister:sources.map(s=>({id:s[0],access:s[1],status:s[2],reliabilityNote:s[3]})),incomingReports:reports.map(r=>({id:r.id,title:r.title,origin:r.origin,summary:r.summary,reviewed:r.reviewed})),playerDecisions:(state.log||[]).slice(-15),officePersonnel:chatPeople.map(x=>({name:x.name,role:x.role})),campaignDate:'23 December 2026 · simulation baseline'},directorGuidance:(()=>{try{return JSON.parse(localStorage.getItem('sisuDirectorRegisterV11')||'[]').slice(-20)}catch{return []}})(),officeTasks:(()=>{try{return JSON.parse(localStorage.getItem('sisuOfficeTasksV11')||'[]').slice(-20)}catch{return []}})(),persona:{name:p.name,role:p.role,style:p.style}};
+ }
+ async function ask(p){
+  const prompt=`You are ${p.name}, sending Doyle Young a direct internal office message as part of today's routine office cycle. Decide independently whether you have something genuinely worth bringing to his attention based only on the supplied campaign record. You may raise a concern, offer an observation, disagree with an assessment, report a modest development, or request a decision. Do not invent facts, sources, reports, events, authorizations, meetings or case developments. Do not repeat generic summaries. If there is nothing useful to say today, reply with exactly NO_MESSAGE. Otherwise return a concise message in this exact format: SUBJECT: [short subject]\nPRIORITY: [Routine, Priority, or Urgent]\nMESSAGE: [natural direct message to Doyle, 60-130 words]. Do not speak or decide on Doyle's behalf.`;
+  const response=await fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({character:p.id,message:prompt,context:contextFor(p)})});
+  if(!response.ok)throw Error('Office cycle request failed');
+  const data=await response.json(),reply=String(data.reply||data.message||'').trim();
+  if(!reply||reply==='NO_MESSAGE'||reply.includes('NO_MESSAGE'))return null;
+  const subject=(reply.match(/SUBJECT:\s*([^\n]+)/i)||[])[1]||'Office message';
+  const priority=(reply.match(/PRIORITY:\s*(Routine|Priority|Urgent)/i)||[])[1]||'Routine';
+  const body=(reply.match(/MESSAGE:\s*([\s\S]+)/i)||[])[1]||reply;
+  return {id:'DM-'+Date.now()+'-'+p.id,staffId:p.id,from:p.name,role:p.role,subject:subject.trim(),priority,text:body.trim(),time:new Date().toISOString(),read:false};
+ }
+ async function runCycle(force=false){
+  if(!CHAT_ENDPOINT){const n=document.querySelector('#dm-cycle-note');if(n)n.textContent='Connect the team AI endpoint to enable automatic staff messages.';return;}
+  const today=new Date().toISOString().slice(0,10),last=localStorage.getItem(cycleKey);
+  if(!force&&last===today)return;
+  const status=document.querySelector('#dm-cycle-status'),note=document.querySelector('#dm-cycle-note');
+  if(status)status.textContent='OFFICE CHECK-IN RUNNING';if(note)note.textContent='Staff are reviewing the current office picture…';
+  // Three staff rotate each day; across the week every member has an opportunity to contact Doyle.
+  const start=Math.floor(Date.now()/86400000)%chatPeople.length;
+  const roster=Array.from({length:3},(_,i)=>chatPeople[(start+i)%chatPeople.length]);
+  try{
+   const fresh=[];for(const person of roster){const m=await ask(person);if(m)fresh.push(m);}
+   if(fresh.length)save([...read(),...fresh].slice(-150));
+   localStorage.setItem(cycleKey,today);draw();
+   if(status)status.textContent='DAILY CYCLE COMPLETE';if(note)note.textContent=fresh.length?`${fresh.length} new direct message${fresh.length===1?'':'s'} from today's office check-in.`:'No staff member had a new matter requiring your attention today.';
+   if(fresh.length&&'Notification'in window&&Notification.permission==='granted')new Notification('SISU · New office messages',{body:`${fresh.length} new direct message${fresh.length===1?'':'s'} from your team.`});
+  }catch(err){if(status)status.textContent='CYCLE NOT COMPLETED';if(note)note.textContent='The AI service could not complete the office check-in. It will retry when SISU is opened again.';}
+ }
+ document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-dm-read]');if(r){const a=read(),m=a.find(x=>x.id===r.dataset.dmRead);if(m)m.read=!m.read;save(a);draw();}
+  const reply=e.target.closest('[data-dm-reply]');if(reply){chatCurrent=reply.dataset.dmReply;view('teamchat');initTeamChat();}
+  if(e.target.closest('#dm-refresh'))runCycle(true);
+ });
+ const originalViewInbox=view;view=function(v){originalViewInbox(v);if(v==='inbox')draw();};
+ draw();
+ // Run once per day on the first dashboard visit. No background service or phone push is implied.
+ setTimeout(()=>runCycle(false),1800);
+})();

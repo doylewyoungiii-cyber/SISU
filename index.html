@@ -9,8 +9,8 @@
  <div class="brand"><div class="crest"><span></span><i></i></div><div><strong>SISU</strong><small>FINNISH INTELLIGENCE SIMULATION</small></div></div>
  <div class="campaign"><span class="flag"><i></i></span><div><b>SUOMI · FINLAND</b><small>Independent national campaign · 2026</small></div><span class="pulse"></span></div>
  <div class="side-label">JOENSUU REGIONAL OFFICE · EASTERN FINLAND</div>
- <nav><button class="nav active" data-view="overview">◫ &nbsp; Situation room</button><button class="nav" data-view="teamchat">◉ &nbsp; Team chat <em>LIVE</em></button><button class="nav" data-view="situations">◉ &nbsp; Live situations <em id="nav-situations">03</em></button><button class="nav" data-view="reports">▤ &nbsp; Incoming reporting <em id="nav-reports">03</em></button><button class="nav" data-view="cases">◈ &nbsp; Investigations <em>02</em></button><button class="nav" data-view="people">♙ &nbsp; Personnel <em>08</em></button><button class="nav" data-view="sources">◎ &nbsp; Source register <em>04</em></button></nav>
- <div class="side-bottom"><div class="secure"><span>◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional case data only</small></div></div><div class="build">SISU · CAMPAIGN MEMORY 1.0</div></div>
+ <nav><button class="nav active" data-view="overview">◫ &nbsp; Situation room</button><button class="nav" data-view="teamchat">◉ &nbsp; Team chat <em>LIVE</em></button><button class="nav" data-view="inbox">✉ &nbsp; Direct messages <em id="nav-dm">00</em></button><button class="nav" data-view="command">▣ &nbsp; Director's desk <em id="nav-tasks">00</em></button><button class="nav" data-view="situations">◉ &nbsp; Live situations <em id="nav-situations">03</em></button><button class="nav" data-view="reports">▤ &nbsp; Incoming reporting <em id="nav-reports">03</em></button><button class="nav" data-view="cases">◈ &nbsp; Investigations <em>02</em></button><button class="nav" data-view="people">♙ &nbsp; Personnel <em>08</em></button><button class="nav" data-view="sources">◎ &nbsp; Source register <em>04</em></button></nav>
+ <div class="side-bottom"><div class="secure"><span>◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional case data only</small></div></div><div class="build">SISU · DIRECTOR'S DESK 1.1</div></div>
 </aside>
 <main>
 <header><div class="crumb">CAMPAIGNS <b>/</b> FINLAND <b>/</b> JOENSUU</div><div class="topright"><span id="localclock">--:--</span><span class="user">DY</span></div></header>
@@ -50,6 +50,11 @@
  </div>
 </section>
 
+<section id="inbox" class="view hidden">
+ <div class="sectionhead"><div><small>DIRECTOR COMMUNICATIONS · JOENSUU</small><h2>Direct messages</h2><p>Direct correspondence from office personnel. Staff may independently flag developments, raise concerns, disagree with an assessment or request your attention.</p></div><span class="pill green" id="dm-cycle-status">DAILY OFFICE CYCLE</span></div>
+ <div class="dm-toolbar"><span id="dm-cycle-note">The office checks in once per simulated day when SISU is opened.</span><button class="review" id="dm-refresh">Run office check-in</button></div>
+ <div id="dm-list" class="dm-list"><p class="empty-state">No direct messages yet. The daily office cycle will populate this inbox.</p></div>
+</section>
 <section id="teamchat" class="view hidden">
  <div class="sectionhead"><div><small>OFFICE COMMUNICATIONS · JOENSUU</small><h2>Team chat</h2><p>Speak with office personnel, ask for assessments and challenge their reasoning. Each person has a distinct role and point of view.</p></div><span class="pill green">SESSION ACTIVE</span></div>
  <div class="chat-layout">
@@ -74,6 +79,24 @@
 <section id="cases" class="view hidden"><div class="sectionhead"><div><small>CASE MANAGEMENT</small><h2>Investigations</h2><p>Current case records and central analytical questions.</p></div><span class="pill blue">02 RECORDS</span></div><div id="caselist" class="casegrid"></div></section>
 <section id="people" class="view hidden"><div class="sectionhead"><div><small>OFFICE DIRECTORY</small><h2>Personnel</h2><p>Joensuu Regional Intelligence Office · eight assigned personnel.</p></div></div><div id="peoplelist" class="peoplegrid"></div></section>
 <section id="sources" class="view hidden"><div class="sectionhead"><div><small>HUMAN INTELLIGENCE</small><h2>Source register</h2><p>Independent sources. Reliability and access are assessed separately.</p></div><span class="pill blue">04 SOURCES</span></div><div class="panel tablewrap"><table><thead><tr><th>DESIGNATION</th><th>ACCESS AREA</th><th>STATUS</th><th>ASSESSMENT</th></tr></thead><tbody id="sourcerows"></tbody></table></div></section>
+<section id="command" class="view hidden">
+ <div class="sectionhead"><div><small>DIRECTOR'S DESK · COMMAND & ASSESSMENT</small><h2>Strategic guidance & tasking</h2><p>Separate your personal assessment from requests and formal office directives.</p></div><span class="pill blue">SISU 1.1</span></div>
+ <div class="command-grid">
+  <article class="panel command-panel"><div class="panelhead"><div><small>NEW ENTRY</small><h3>Record an assessment or issue tasking</h3></div></div>
+   <form id="command-form">
+    <label for="command-level">Authority level</label><select id="command-level"><option value="comment">Comment · record my assessment</option><option value="request">Request · seek further reporting</option><option value="directive">Directive · formally task the office</option></select>
+    <label for="command-subject">Subject / case reference</label><input id="command-subject" placeholder="e.g. FI-001-C · Northbridge relationships" required>
+    <label for="command-text">Your assessment or instruction</label><textarea id="command-text" rows="5" placeholder="State your view, question or direction..." required></textarea>
+    <div class="command-row"><div><label for="command-owner">Assigned staff member</label><select id="command-owner"><option value="Office">Office-wide</option><option>Aino Korhonen</option><option>Mikael Laine</option><option>Sofia Berg</option><option>Antti Nieminen</option><option>Leena Kallio</option><option>Jari Mäkinen</option><option>Emilia Rantanen</option></select></div><div><label for="command-priority">Priority</label><select id="command-priority"><option>Routine</option><option>Priority</option><option>Urgent</option></select></div></div>
+    <div class="command-row"><div><label for="command-due">Expected response</label><input id="command-due" placeholder="e.g. Next morning briefing"></div><div><label for="command-case">Related case</label><select id="command-case"><option>General / regional</option><option>FI-001-C</option><option>FI-002</option></select></div></div>
+    <button class="primary" type="submit">Record entry in office register →</button>
+   </form><p class="micro-note">Comments record your thinking only. Requests and directives create tracked tasks. Entries are stored in this browser's campaign record.</p>
+  </article>
+  <article class="panel"><div class="panelhead"><div><small>OFFICE TASK REGISTER</small><h3>Outstanding work</h3></div><span class="pill amber" id="task-count">00 OPEN</span></div><div id="task-list" class="task-list"></div></article>
+ </div>
+ <article class="panel command-history"><div class="panelhead"><div><small>INSTITUTIONAL MEMORY</small><h3>Assessment & decision history</h3></div><button class="link" id="export-command">Export register ↓</button></div><div id="command-history" class="command-history-list"></div></article>
+ <p class="engine-footnote">Local persistence is active on this browser. Cross-device synchronization and server-side shared office memory are not yet enabled.</p>
+</section>
 <footer><b>SISU</b> · FINLAND CAMPAIGN <span>FICTIONAL TRAINING & ENTERTAINMENT SIMULATION</span></footer>
 </main></div>
 <div class="modal hidden" id="modal"><div class="modalbox"><button id="close">×</button><div id="modalbody"></div></div></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="backend-config.js"></script><script src="chat-config.js"></script><script src="app.js"></script>
