@@ -22,3 +22,97 @@ function caseModal(id){const c=cases.find(x=>x.id===id);$('#modalbody').innerHTM
 document.addEventListener('click',e=>{const n=e.target.closest('[data-view]');if(n)view(n.dataset.view);const c=e.target.closest('[data-case]');if(c)caseModal(c.dataset.case);const r=e.target.closest('[data-review]');if(r){const d=saved();if(!d.includes(r.dataset.review))d.push(r.dataset.review);localStorage.setItem('sisuReviewedV2',JSON.stringify(d));render()}});
 $('#close').onclick=()=>$('#modal').classList.add('hidden');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.add('hidden')};
 function clock(){const d=new Date();$('#localclock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' LOCAL'}clock();setInterval(clock,30000);render();
+
+
+// SISU 0.3 — persistent local simulation clock.
+// A real-day interval advances the campaign by one simulated day. Catch-up occurs on return.
+const ENGINE_KEY='sisuEngineV3';
+const DAY_MS=24*60*60*1000;
+const eventTemplates=[
+ {title:'Regional monitoring desk — daily summary',origin:'Regional monitoring desk',type:'SITUATION REPORT',summary:'Routine regional review completed. No independently confirmed development currently warrants immediate escalation.'},
+ {title:'Mikael Laine — analytical update',origin:'Mikael Laine · Strategic Analysis',type:'ANALYTIC NOTE',summary:'Mikael has updated the regional assessment. The note distinguishes confirmed public developments from analytical implications and outstanding uncertainty.'},
+ {title:'Sofia Berg — source management update',origin:'Sofia Berg · HUMINT & Foreign Liaison',type:'OFFICE UPDATE',summary:'A source-management review has been logged. Access, motivation and reliability remain separate assessment questions; no new claim is treated as confirmed.'},
+ {title:'Antti Nieminen — security review',origin:'Antti Nieminen · Security & Counterintelligence',type:'SECURITY NOTE',summary:'Routine internal security review completed. No finding of compromise is recorded. Existing precautions and unresolved questions remain under review.'},
+ {title:'Leena Kallio — field office note',origin:'Leena Kallio · Senior Field Officer',type:'FIELD REPORT',summary:'A routine field-office update has been received. It contains no immediate request for a strategic decision.'},
+ {title:'Ukraine and European security — watch note',origin:'Mikael Laine · Strategic Analysis',type:'WATCH NOTE',summary:'The office has refreshed its watch list for Ukraine and wider European security. This is a monitoring update, not a claim of a new event.'}
+];
+function loadEngine(){
+ try{
+  const x=JSON.parse(localStorage.getItem(ENGINE_KEY)||'null');
+  if(x&&Number.isFinite(x.startedAt)&&Number.isFinite(x.day))return x;
+ }catch(e){}
+ const x={startedAt:Date.now(),day:1,lastCycleAt:Date.now(),lastEventIndex:0,events:[]};
+ localStorage.setItem(ENGINE_KEY,JSON.stringify(x));return x;
+}
+let engine=loadEngine();
+function saveEngine(){localStorage.setItem(ENGINE_KEY,JSON.stringify(engine))}
+function campaignDate(day){
+ const d=new Date(Date.UTC(2026,11,23)+(day-1)*DAY_MS);
+ return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).toUpperCase();
+}
+function makeCycle(day){
+ const template=eventTemplates[(day-2+eventTemplates.length)%eventTemplates.length];
+ const id='AUTO-'+String(day).padStart(3,'0');
+ if(engine.events.some(x=>x.id===id))return;
+ const item={id,title:template.title,origin:template.origin,type:template.type,time:'DAILY CYCLE',summary:template.summary,reviewed:false,day,automatic:true};
+ engine.events.unshift(item);engine.events=engine.events.slice(0,30);
+ engine.lastEventIndex++;
+}
+function catchUp(){
+ const elapsed=Math.max(0,Math.floor((Date.now()-engine.startedAt)/DAY_MS)+1);
+ if(elapsed>engine.day){
+  const old=engine.day;
+  for(let d=old+1;d<=elapsed;d++)makeCycle(d);
+  engine.day=elapsed;engine.lastCycleAt=Date.now();saveEngine();
+  if('Notification'in window&&Notification.permission==='granted'&&document.visibilityState==='visible'){
+   new Notification('SISU · Daily office cycle',{body:`Simulated day ${String(engine.day).padStart(3,'0')} · ${campaignDate(engine.day)}. New office reporting is available.`});
+  }
+ }
+}
+function updateEngineUI(){
+ const next=DAY_MS-((Date.now()-engine.startedAt)%DAY_MS);
+ const hh=Math.floor(next/3600000),mm=Math.floor((next%3600000)/60000);
+ const dayEl=document.getElementById('sim-day'),dateEl=document.getElementById('sim-date'),nextEl=document.getElementById('next-cycle');
+ if(dayEl)dayEl.textContent=String(engine.day).padStart(3,'0');
+ if(dateEl)dateEl.textContent=campaignDate(engine.day);
+ if(nextEl)nextEl.textContent=`${hh}h ${String(mm).padStart(2,'0')}m`;
+}
+function allReports(){return [...engine.events,...reports]}
+const originalRender=render;
+render=function(){
+ originalRender();
+ const done=saved();
+ const auto=engine.events.map(r=>({...r,reviewed:done.includes(r.id)}));
+ const combined=[...auto,...reports];
+ const open=combined.filter(r=>!done.includes(r.id)).length;
+ const count=document.getElementById('open-count'),nav=document.getElementById('nav-reports'),inbox=document.getElementById('inboxcount');
+ if(count)count.textContent=String(open).padStart(2,'0');
+ if(nav)nav.textContent=String(open).padStart(2,'0');
+ if(inbox)inbox.textContent=`${open} UNREVIEWED`;
+ const list=document.getElementById('reportlist');
+ if(list)list.innerHTML=combined.map(r=>`<article class="reportcard ${done.includes(r.id)?'reviewed':''} ${r.automatic?'auto':''}"><div><div class="meta">${r.type} · ${r.id} · ${r.time}${r.automatic?' · SIMULATED DAY '+String(r.day).padStart(3,'0'):''}</div><h3>${r.title}</h3><p>${r.summary}</p><p>Origin: ${r.origin}</p></div><button class="review" data-review="${r.id}">${done.includes(r.id)?'Reviewed ✓':'Mark reviewed →'}</button></article>`).join('');
+ const activity=document.getElementById('activity');
+ if(activity&&engine.events.length){
+  const recent=engine.events.slice(0,3);
+  activity.innerHTML=recent.map(r=>`<div class="activity-row"><div class="activity-icon">◷</div><div><b>${r.title}</b><p>${r.origin}</p><time>SIMULATED DAY ${String(r.day).padStart(3,'0')} · ${r.type}</time></div></div>`).join('')+activity.innerHTML;
+ }
+ updateEngineUI();
+};
+const priorClick=document.onclick;
+document.addEventListener('click',e=>{
+ const r=e.target.closest('[data-review]');
+ if(r&&r.dataset.review.startsWith('AUTO-')){
+  const done=saved();if(!done.includes(r.dataset.review)){done.push(r.dataset.review);localStorage.setItem('sisuReviewedV2',JSON.stringify(done));render()}
+ }
+});
+const notifyButton=document.getElementById('notify-btn');
+if(notifyButton){
+ notifyButton.addEventListener('click',async()=>{
+  const status=document.getElementById('notify-status');
+  if(!('Notification'in window)){status.textContent='This browser does not support notifications.';return}
+  const p=await Notification.requestPermission();
+  status.textContent=p==='granted'?'Browser alerts enabled while SISU is open. Background push requires server integration.':`Notification permission: ${p}.`;
+ });
+}
+catchUp();render();updateEngineUI();
+setInterval(()=>{const old=engine.day;catchUp();if(engine.day!==old)render();updateEngineUI();},60000);

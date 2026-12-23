@@ -1,22 +1,18 @@
-# SISU Operations Build 0.2
+# SISU — Autonomous Operations 0.3
 
-A responsive static dashboard prototype for the fictional Finnish Intelligence campaign.
+This is the next static-site prototype for the Finnish campaign.
 
-## Upload to GitHub Pages
-1. Extract the ZIP.
-2. In the SISU GitHub repository, choose **Add file → Upload files**.
-3. Upload `index.html`, `styles.css`, `app.js`, and `README.md` to the repository root, replacing the existing files.
-4. Commit the changes. GitHub Pages should redeploy automatically.
+## Install
+Upload `index.html`, `styles.css`, and `app.js` to the root of the SISU GitHub repository, replacing the existing files. Keep GitHub Pages configured to deploy `main` from `/ (root)`.
 
-## What's new
-- Finnish visual identity: Finnish flag, blue-and-white palette, lake/forest landscape, Finnish-language identity cues.
-- Corrected office roster to eight personnel.
-- Situation room with pending director attention, office activity, priorities and regional overview.
-- Reporting inbox with locally saved review state.
-- Case, personnel and source-register views.
-- Responsive layout for phone screens.
+## What changed
+- One real day advances one simulated campaign day.
+- The local simulation clock catches up elapsed days when the dashboard is reopened.
+- Each elapsed simulated day adds a routine fictional office update to the reporting inbox.
+- Report review state and simulation progress are saved in this browser's localStorage.
+- Browser notifications can be enabled, but only while the page is open and running.
 
-## Important architecture note
-This is the **front-end operations interface**, not the autonomous simulation service. It does not yet advance the campaign while the browser is closed, generate new reports on a schedule, or send phone push notifications. Those require a backend (database + scheduled simulation worker + push notification service) and secure subscription handling. Current report review state is stored in the browser's local storage only and is not synchronized across devices.
+## Important limitations
+This is a local browser prototype, not yet a true always-on server simulation. It does not execute while every browser is closed, synchronize between devices, or send reliable background push notifications. Those capabilities require a hosted backend, database, scheduled worker, and push-notification service. Do not treat generated fictional content as real intelligence.
 
-All personnel, source designations, cases and reports are fictional. Real-world country and geographic references are used as setting context only.
+The daily event generator intentionally creates routine office updates rather than inventing real-world geopolitical events or making consequential decisions for Doyle.

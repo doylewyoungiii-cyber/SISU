@@ -10,7 +10,7 @@
  <div class="campaign"><span class="flag"><i></i></span><div><b>FINLAND</b><small>National campaign · 2026</small></div><span class="pulse"></span></div>
  <div class="side-label">JOENSUU REGIONAL OFFICE</div>
  <nav><button class="nav active" data-view="overview">◫ &nbsp; Situation room</button><button class="nav" data-view="reports">▤ &nbsp; Incoming reporting <em id="nav-reports">03</em></button><button class="nav" data-view="cases">◈ &nbsp; Investigations <em>02</em></button><button class="nav" data-view="people">♙ &nbsp; Personnel <em>08</em></button><button class="nav" data-view="sources">◎ &nbsp; Source register <em>04</em></button></nav>
- <div class="side-bottom"><div class="secure"><span>◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional case data only</small></div></div><div class="build">SISU · OPERATIONS BUILD 0.2</div></div>
+ <div class="side-bottom"><div class="secure"><span>◆</span><div><b>SIMULATION ENVIRONMENT</b><small>Fictional case data only</small></div></div><div class="build">SISU · AUTONOMOUS OPERATIONS 0.3</div></div>
 </aside>
 <main>
 <header><div class="crumb">CAMPAIGNS <b>/</b> FINLAND <b>/</b> JOENSUU</div><div class="topright"><span id="localclock">--:--</span><span class="user">DY</span></div></header>
@@ -27,8 +27,19 @@
   <article class="panel"><div class="panelhead"><div><small>AINO KORHONEN · REGIONAL DIRECTOR</small><h3>Office priorities</h3></div></div><ul class="priorities"><li><i class="red"></i> Counterintelligence and threat assessment</li><li><i class="gold"></i> Russian state activity and influence</li><li><i class="blue"></i> Transportation and regional infrastructure</li><li><i class="green"></i> Ukraine and European security</li></ul><blockquote>“Maintain a clear distinction between established facts, source reporting and analytical judgment.”</blockquote></article>
  </div>
  <div class="engine-note"><span>◷</span><div><b>SIMULATION CLOCK · ONE REAL DAY = ONE SIMULATED DAY</b><p>This dashboard is the operations interface. Background progression, scheduled reporting and phone push notifications require the next backend integration; they are not active in this static build.</p></div><span class="pill amber">ENGINE CONNECTION PENDING</span></div>
+
+ <div class="engine-panel">
+  <div class="panelhead"><div><small>AUTONOMOUS OPERATIONS · SIMULATION ENGINE</small><h3>Office activity continues</h3></div><span class="pill green" id="engine-status">LOCAL ENGINE ACTIVE</span></div>
+  <div class="engine-metrics">
+   <div><small>SIMULATED DAY</small><b id="sim-day">001</b></div>
+   <div><small>CAMPAIGN DATE</small><b id="sim-date">23 DEC 2026</b></div>
+   <div><small>NEXT DAILY CYCLE</small><b id="next-cycle">--</b></div>
+  </div>
+  <p class="engine-explainer">The campaign advances by one simulated day for each real day elapsed. When you return, SISU catches up and records the intervening office activity. Major decisions remain with Doyle.</p>
+  <div class="engine-actions"><button class="review" id="notify-btn">Enable browser alerts</button><span id="notify-status">Alerts require permission and work while this page is open.</span></div>
+ </div>
 </section>
-<section id="reports" class="view hidden"><div class="sectionhead"><div><small>INCOMING INTELLIGENCE</small><h2>Reporting inbox</h2><p>Review reporting, preserve uncertainty and distinguish source claims from assessment.</p></div><span class="pill amber" id="inboxcount">03 UNREVIEWED</span></div><div id="reportlist" class="reportlist"></div></section>
+<section id="reports" class="view hidden"><div class="sectionhead"><div><small>INCOMING INTELLIGENCE</small><h2>Reporting inbox</h2><p>Review reporting, preserve uncertainty and distinguish source claims from assessment.</p></div><span class="pill amber" id="inboxcount">03 UNREVIEWED</span></div><div id="reportlist" class="reportlist"></div><p class="engine-footnote">Automatically generated campaign events are fictional simulation content, not real-world intelligence.</p></section>
 <section id="cases" class="view hidden"><div class="sectionhead"><div><small>CASE MANAGEMENT</small><h2>Investigations</h2><p>Current case records and central analytical questions.</p></div><span class="pill blue">02 RECORDS</span></div><div id="caselist" class="casegrid"></div></section>
 <section id="people" class="view hidden"><div class="sectionhead"><div><small>OFFICE DIRECTORY</small><h2>Personnel</h2><p>Joensuu Regional Intelligence Office · eight assigned personnel.</p></div></div><div id="peoplelist" class="peoplegrid"></div></section>
 <section id="sources" class="view hidden"><div class="sectionhead"><div><small>HUMAN INTELLIGENCE</small><h2>Source register</h2><p>Independent sources. Reliability and access are assessed separately.</p></div><span class="pill blue">04 SOURCES</span></div><div class="panel tablewrap"><table><thead><tr><th>DESIGNATION</th><th>ACCESS AREA</th><th>STATUS</th><th>ASSESSMENT</th></tr></thead><tbody id="sourcerows"></tbody></table></div></section>
