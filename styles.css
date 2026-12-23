@@ -288,3 +288,20 @@ footer{border-top:1px solid #d5e0e6}
 .choice-btn:hover{background:#203d50;border-color:#6c9bb2}.choice-btn b{color:#edf4f8}.choice-btn span{color:#b6c6d1;line-height:1.5}
 .outcome{background:#1a3040;border-left-color:#c29a52;color:#cbd6de;border-radius:5px}.engine-actions{color:#9eb0bd}
 #situation-list .situation-card .review:focus-visible,.choice-btn:focus-visible,.dossier-link:focus-visible{outline:2px solid #d8b875;outline-offset:2px}
+/* SISU 2.5 — interactive investigation workspace */
+.modalbox:has(.case-work-grid){max-width:980px;max-height:92vh;overflow:auto}
+.case-work-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.case-work-panel{background:#f7f9fa;border:1px solid #dce5eb;border-radius:6px;padding:15px;min-width:0}
+.case-work-panel h3{margin:7px 0 10px;color:#173c54}
+.case-work-panel label{display:block;margin:10px 0 4px;font-size:10px;font-weight:700;color:#526b7b}
+.case-work-panel input,.case-work-panel select,.case-work-panel textarea{width:100%;border:1px solid #cbd8df;border-radius:4px;padding:9px;background:#fff;color:#193447;font-family:inherit;font-size:12px;line-height:1.45}
+.case-work-panel textarea{resize:vertical}
+.case-work-panel>.review{margin-top:10px}
+.case-assessment-current{background:#edf3f6;border-left:3px solid #b99a55;padding:10px;margin-top:12px}
+.case-assessment-current p,.case-work-panel p{font-size:11px;color:#5e7280}
+.case-task{border-top:1px solid #e0e7eb;padding:10px 0}
+.case-task>div{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.case-task p{margin:5px 0}.case-task small{font-size:9px;color:#748795}.case-task button{margin-top:7px}
+.case-entry{border-top:1px solid #e0e7eb;padding:10px 0}.case-entry>div{display:flex;justify-content:space-between;gap:10px}.case-entry b{font-size:11px;color:#294e65}.case-entry time{font-size:9px;color:#84939c}.case-entry p{margin:5px 0}.case-entry small{font-size:9px;color:#748795}
+.case-empty{font-style:italic;color:#84939c!important}.case-caveat{font-size:9px;color:#788995;margin:12px 0 0;padding:10px;background:#eef2f4;border-radius:4px}
+@media(max-width:700px){.case-work-grid{grid-template-columns:1fr}.modalbox:has(.case-work-grid){padding:18px;max-height:95vh}}

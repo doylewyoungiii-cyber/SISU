@@ -1,6 +1,6 @@
-# SISU 2.4 — Situation Assessments & Visual Refresh
+# SISU 2.5 — Interactive Investigation Workspaces
 
-SISU 2.4 builds on the national headquarters release and expands the fictional Finnish Intelligence campaign from a regional office simulator into a national intelligence service simulation based in Helsinki.
+SISU 2.5 builds on the national headquarters release and expands the fictional Finnish Intelligence campaign from a regional office simulator into a national intelligence service simulation based in Helsinki.
 
 ## What's new
 - National Headquarters identity and Helsinki setting.
@@ -54,3 +54,7 @@ SISU is a fictional training and entertainment simulation, not a real intelligen
 
 
 Build label: SISU 2.4 — Situation Assessments & Visual Refresh. This release includes the partially concealed qualitative Director performance assessment panel and directorate assessment request log.
+
+
+## SISU 2.5 — Interactive investigation workspaces
+Case records now support director-entered notes, investigative tasking, task completion, and saved working assessments with confidence and rationale. Records are stored in browser localStorage; tasking does not yet dispatch to staff or generate AI-authenticated replies.
