@@ -1,4 +1,4 @@
-# SISU 0.4 — National Operations
+# SISU 0.5 — Mark Correction
 
 ## Finnish identity
 This build uses a civic-patriotic Finnish identity: independence, resilience, responsibility, national sovereignty and public safety. The Finnish motto "Vapaa. Vahva. Valpas." means "Free. Strong. Vigilant." This is a fictional simulation, not an official Finnish government or intelligence service.
@@ -33,3 +33,7 @@ Not yet implemented:
 
 ## Fictional content and safety
 All campaign events are invented routine simulation updates. This workflow does not scrape real intelligence or claim real-world events. The user-controlled character Doyle retains all consequential decisions. Never use the simulation as a source of real-world intelligence.
+
+
+## Version 0.5 logo correction
+The primary SISU mark is now a clean square Finnish-cross emblem. The shield-shaped clip path and conflicting pseudo-element dimensions have been removed. The PWA icon and service-worker cache version have also been updated. Replace the files in the repository root and preserve all hidden workflow folders.
