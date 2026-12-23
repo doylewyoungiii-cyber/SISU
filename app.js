@@ -391,8 +391,39 @@ function chooseSituation(i){
  if(c.next&&c.choices){pr.customStages=pr.customStages||[];pr.customStages.push({prompt:c.next,choices:c.choices});}
  const totalStages=s.stages.length+(pr.customStages||[]).length;
  if(pr.stage>=totalStages-1)pr.done=true;else pr.stage++;
- savePlayState();renderSituations();renderSituationStage();
+ savePlayState();renderSituations();renderPerformance();renderSituationStage();
 }
+
+const PERFORMANCE_KEY='sisu-performance-v1';
+let performanceState=(()=>{try{return JSON.parse(localStorage.getItem(PERFORMANCE_KEY))||{requests:[],reviews:[]}}catch{return {requests:[],reviews:[]}}})();
+function savePerformance(){localStorage.setItem(PERFORMANCE_KEY,JSON.stringify(performanceState))}
+const performanceIndicators=[
+ {id:'strategy',name:'Strategic judgment',desc:'Prioritisation, anticipation and decision quality.',detail:'Assessment considers whether leadership identified the right questions, weighed competing explanations and adjusted priorities when evidence changed.'},
+ {id:'intelligence',name:'Intelligence quality',desc:'Corroboration, uncertainty and warning performance.',detail:'Assessment considers source reliability, analytic tradecraft, confidence calibration, warning gaps and whether dissenting views were preserved.'},
+ {id:'outcomes',name:'National security posture',desc:'Threat exposure and practical outcomes.',detail:'Assessment considers whether decisions reduced exposure, improved preparedness or created avoidable risk. Outcomes may take time to become visible.'},
+ {id:'leadership',name:'Leadership and readiness',desc:'Personnel capacity, morale and coordination.',detail:'Assessment considers workload, directorate coordination, retention, initiative and whether leadership listens to professional disagreement.'},
+ {id:'oversight',name:'Oversight and legality',desc:'Authority, proportionality and accountability.',detail:'Assessment considers whether actions had an appropriate basis, were proportionate, documented and subject to proper review.'},
+ {id:'crisis',name:'Crisis management',desc:'Response under pressure and competing demands.',detail:'Assessment considers response speed, prioritisation, communication and the ability to avoid unnecessary escalation.'}
+];
+function performanceStatus(p){
+ const open=Object.values(playState.progress).filter(x=>!x.done).length, decisions=playState.log.length;
+ if(decisions<2)return ['NOT YET ASSESSED','The record is too limited for a meaningful judgment.'];
+ if(p.id==='leadership')return [open>5?'CAPACITY UNDER PRESSURE':'MONITORING','Open situations and workload are visible, but personnel feedback and directorate reporting are still needed.'];
+ if(p.id==='crisis')return [open>6?'INCREASED DEMAND':'NO FORMAL ASSESSMENT', 'The number of open situations indicates workload, not crisis-management success or failure.'];
+ if(p.id==='oversight')return ['REQUIRES REVIEW','No independent oversight assessment has been entered. Absence of a recorded concern is not evidence of compliance.'];
+ if(p.id==='intelligence')return ['EVIDENCE INCOMPLETE','Decision records exist, but source validation and assessment quality require directorate review.'];
+ if(p.id==='strategy')return ['UNDER OBSERVATION','The decision record is developing. Long-term consequences and missed warnings have not yet been assessed.'];
+ return ['OUTCOME NOT ESTABLISHED','Operational and strategic consequences have not yet matured enough for a reliable assessment.'];
+}
+function renderPerformance(){
+ const grid=$('#performance-grid');if(!grid)return;
+ grid.innerHTML=performanceIndicators.map(p=>{const st=performanceStatus(p);return `<button class="performance-indicator" data-performance="${p.id}"><b>${p.name}</b><span>${st[0]}</span></button>`}).join('');
+ grid.querySelectorAll('[data-performance]').forEach(b=>b.onclick=()=>{const p=performanceIndicators.find(x=>x.id===b.dataset.performance),st=performanceStatus(p);$('#performance-detail').innerHTML=`<b>${p.name} · ${st[0]}</b><p>${p.detail}</p><p><b>Current observation:</b> ${st[1]}</p><p>Underlying assessment remains restricted. A status is not a score or final judgment.</p>`;grid.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b))});
+ $('#performance-history').innerHTML=performanceState.requests.length?'<b>Assessment requests</b>'+performanceState.requests.slice(-5).reverse().map(x=>`<article><b>${x.directorate}</b> · ${x.status}<br>${x.date}</article>`).join(''):'<span>No formal directorate assessments requested yet.</span>';
+}
+$('#request-assessment')?.addEventListener('click',()=>{const d=$('#review-directorate').value;performanceState.requests.push({directorate:d,status:'REQUESTED — AWAITING RESPONSE',date:new Date().toLocaleString()});savePerformance();renderPerformance();$('#performance-detail').innerHTML=`<b>Assessment requested: ${d}</b><p>The request has been recorded in this browser's campaign record. This interface does not yet automatically task the directorate or generate an authenticated response; that requires the connected campaign backend.</p>`});
+renderPerformance();
+
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)openSituation(b.dataset.play)});
 document.querySelectorAll('[data-pace]').forEach(b=>b.addEventListener('click',()=>{pace=b.dataset.pace;document.querySelectorAll('[data-pace]').forEach(x=>x.classList.toggle('active',x===b));$('#pace-description').textContent=pace==='brief'?'A concise briefing, one or two decisions, and an immediate office update.':'Expanded context, fuller choice descriptions, and a longer decision sequence. You can still pause at any time.';if(currentSituation&&!$('#situation-work').classList.contains('hidden'))renderSituationStage()}));
 const oldView=view;
